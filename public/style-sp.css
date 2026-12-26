@@ -1837,3 +1837,9 @@ footer {
   padding-left: 25px;
   padding-right: 25px;
 }
+/*文章の中のリンク*/
+.link-under {
+  display: inline;
+  color: inherit;
+  text-decoration: underline;
+}

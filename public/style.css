@@ -2038,3 +2038,9 @@ footer {
 .nav-active{
   transform: translate(0);
 }
+/*文章の中のリンク*/
+.link-under {
+  display: inline;
+  color: inherit;
+  text-decoration: underline;
+}
