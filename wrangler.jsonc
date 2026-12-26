@@ -5,5 +5,9 @@
     "directory": "./public",
     // .html の有無どちらのURLも転送せずに表示するため、対応は public/_redirects に書く
     "html_handling": "none"
-  }
+  },
+  // 本番は ima-coco-room.com だけで公開し、workers.dev は修正案の事前確認だけに使う
+  "workers_dev": false,
+  "preview_urls": true,
+  "previews": {}
 }
