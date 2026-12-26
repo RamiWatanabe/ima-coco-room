@@ -1,0 +1,9 @@
+{
+  "name": "ima-coco-room",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    // .html の有無どちらのURLも転送せずに表示するため、対応は public/_redirects に書く
+    "html_handling": "none"
+  }
+}
