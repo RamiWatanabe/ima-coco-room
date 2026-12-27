@@ -1,0 +1,5 @@
+# 確認用のURL(workers.dev)だけ、検索に載らないようにする。本番の ima-coco-room.com には影響しない
+https://:project.workers.dev/*
+  X-Robots-Tag: noindex, nofollow
+https://:version.:subdomain.workers.dev/*
+  X-Robots-Tag: noindex, nofollow
