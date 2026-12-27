@@ -29,7 +29,19 @@
             <a href="/"><img class="wid_120" src="img/logo.svg" alt="ima coco room（イマココルーム）のロゴ"></a>
         </h1>
 
-        <div class="global-menu">
+        <section id="main">
+            <div class="fadeslide">
+                <div class="wid_100p"><img class="wid_100p main-img ver-a_b" src="img/main.jpg" alt="メイン画像"></div>
+                <div class="wid_100p"><img class="wid_100p main-img ver-a_b" src="img/main2.jpg" alt="メイン画像"></div>
+                <div class="wid_100p"><img class="wid_100p main-img ver-a_b" src="img/main3.jpg" alt="メイン画像"></div>
+                <div class="wid_100p"><img class="wid_100p main-img ver-a_b" src="img/main4.jpg" alt="メイン画像"></div>
+                <div class="wid_100p"><img class="wid_100p main-img ver-a_b" src="img/main5.jpg" alt="メイン画像"></div>
+                <div class="wid_100p"><img class="wid_100p main-img ver-a_b" src="img/main6.jpg" alt="メイン画像"></div>
+                <div class="wid_100p"><img class="wid_100p main-img ver-a_b" src="img/main7.jpg" alt="メイン画像"></div>
+            </div>
+        </section>
+
+        <div class="global-menu global-neg-margin">
             <ul class="m_list_none dis_f jus-c_s-e fon-f_m tex-a_c hei_60 ali-i_c">
                 <li>
                     <a class="col_bro" href="/">
@@ -71,15 +83,7 @@
         </div>
 
         <section id="wrapper">
-            <section id="main" class="hero">
-                <img class="hero-photo" src="img/concept.jpg" alt="白いベッドと観葉植物のある施術室">
-                <div class="hero-text">
-                    <p class="hero-lead">仕事でも家族でもなく、</p>
-                    <h2 class="hero-title"><span>自分のための</span><span>90分。</span></h2>
-                    <p class="hero-note">表参道駅から徒歩6分の隠れ家サロン。女性セラピストが、ひとりでお迎えします。</p>
-                    <a class="btn-reserve" href="/reserve">申し込みフォームへ</a>
-                </div>
-            </section>
+            <div class="bac-c_main hei_490"></div>
 
             <section class="hero-nes">
                 <img src="img/service-nes.jpg" alt="窓辺に並んだ3本のレメディ">
@@ -90,7 +94,7 @@
                         <li><span>初回（90分）</span><span>￥22,500</span></li>
                         <li><span>2回目以降（60分）</span><span>￥18,500</span></li>
                     </ul>
-                    <a class="btn-reserve" href="/reserve">申し込みフォームへ</a>
+                    <a class="btn-reserve" href="#reservation">申し込みフォームへ</a>
                     <a class="btn-sub" href="nes-therapy">BWSセラピーを詳しく見る</a>
                 </div>
             </section>
@@ -109,7 +113,7 @@
                     </p>
                     <a href="/about" class="btn-main wid_50p tex-a_c">詳しく見る</a>
                 </div>
-                <img class="concept-img fade-right" src="img/main.jpg">
+                <img class="concept-img fade-right" src="img/concept.jpg">
             </section>
 
             <section id="service" class="pad-t_20 pad-b_60 fadein">
@@ -170,16 +174,78 @@
                     <div class="sec-contact-contents">
                         <h2 class="mar_0 menu-reservation tex-a_c mar-b_0 fadein">Reservation</h2>
                         <p class="menu-reservation-sub tex-a_c fadein">ご予約方法</p>
-                        <div class="sec-contact-white wid_940 pad-t_40 pad-b_40 fadein">
+                        <div class="sec-contact-white wid_940 pad-t_40 pad-b_40">
                             <img class="wid_120" src="img/logo.svg" alt="ima coco room（イマココルーム）のロゴ">
                             <p class="sec-contact-tel">
-                                ご予約・ご質問など<br>
-                                下のフォームかメールから、<br>
-                                どうぞお気軽にご連絡ください。
+                                ご予約・ご質問など、<span class="nowrap">どうぞお気軽にお送りください。</span><br>
+                                内容を確認のうえ、メールでお返事いたします。
                             </p>
-                            <a class="btn-reserve" href="/reserve">申し込みフォームへ</a>
-                            <div class="sec-contact-mail">imacoco.lovingpresence@gmail.com</div>
-                            <p class="fon-s_14 mar-b_0">セッションは、病気の診断や治療ではありません。通院中の方やお薬を飲んでいる方は、治療を続けたまま、先に主治医にご相談ください。</p>
+                            <div class="reserve">
+                            <div id="before">
+                                <form id="form">
+                                    <fieldset>
+                                        <legend>性別<span class="must">必須</span></legend>
+                                        <p class="help" id="policy">女性セラピストがひとりでお迎えしているため、男性の初めてのご予約は、お知り合いのご紹介がある方に限らせていただいています。</p>
+                                        <div class="choices">
+                                        <label><input type="radio" id="gender0" name="gender" value="女性" required>女性</label>
+                                        <label><input type="radio" id="gender1" name="gender" value="男性" required>男性</label>
+                                        <label><input type="radio" id="gender2" name="gender" value="答えない" required>答えない</label>
+                                        </div>
+                                    </fieldset>
+
+                                    <div class="field" id="introducer-field" hidden>
+                                        <label for="introducer">ご紹介者のお名前</label>
+                                        <p class="help">初めての方は、必ずお書きください。2回目以降の方は、空欄のままで大丈夫です。</p>
+                                        <input id="introducer" name="introducer" type="text" maxlength="60" autocomplete="off">
+                                    </div>
+
+                                    <div class="field">
+                                        <label for="name">お名前<span class="must">必須</span></label>
+                                        <input id="name" name="name" type="text" maxlength="60" autocomplete="name" required>
+                                    </div>
+
+                                    <div class="field">
+                                        <label for="reserve-email">メールアドレス<span class="must">必須</span></label>
+                                        <input id="reserve-email" name="email" type="email" maxlength="200" autocomplete="email" required>
+                                    </div>
+
+                                    <div class="field">
+                                        <label for="message">ご希望の日時・伝えておきたいこと</label>
+                                        <p class="help">ご希望の日時があれば、いくつかお書きください。営業時間は10:00〜20:00です。</p>
+                                        <p class="help">病名や詳しい症状は、記載しなくても大丈夫です。当日お話しできる範囲でお話しください。</p>
+                                        <textarea id="message" name="message" maxlength="1000"></textarea>
+                                    </div>
+
+                                    <div class="field">
+                                        <label for="source">サロンを知ったきっかけ（任意）</label>
+                                        <select id="source" name="source">
+                                            <option value="">選択してください</option>
+                                            <option>検索</option>
+                                            <option>知人の紹介</option>
+                                            <option>チラシ・カード</option>
+                                            <option>SNS</option>
+                                            <option>その他</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="website" aria-hidden="true">
+                                        <label for="website">この欄は空のままにしてください</label>
+                                        <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+                                    </div>
+
+                                    <p class="small">当サロンのセッションは、病気の診断や治療ではありません。通院中の方やお薬を飲んでいる方は、治療を続けたまま、先に主治医にご相談ください。</p>
+                                    <p class="small">いただいた情報は、ご予約のご連絡とセッションのためだけに使います。</p>
+                                    <p id="error" class="error" role="alert" hidden></p>
+                                    <button id="send" class="btn-reserve" type="submit">この内容で送る</button>
+                                </form>
+                            </div>
+
+                            <div id="after" tabindex="-1" hidden>
+                                <h3>送りました。ありがとうございます。</h3>
+                                <p class="notice"><strong>まだ予約は決まっていません。</strong>内容を確認のうえ、<span id="sent-to"></span> にメールでお返事いたします。そのメールで予約が決まります。</p>
+                                <p>お返事が届かないときは、迷惑メールの中もご覧ください。見つからなければ、imacoco.lovingpresence@gmail.com までご連絡ください。</p>
+                            </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -276,5 +342,6 @@
                 });
             </script>
         </section>
+        <script src="reserve-form.js"></script>
     </body>
 </html>
