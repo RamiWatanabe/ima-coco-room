@@ -2,17 +2,17 @@
 // 届け先は、Cloudflareのシークレット SLACK_WEBHOOK_URL に入れる(コードには書かない)。
 // お客様の情報はどこにも保存せず、記録(ログ)にも残さない。
 const GENDERS = ["女性", "男性", "答えない"];
-const EMAIL = /^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/;
+export const EMAIL = /^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/;
 const MAX_BYTES = 20000;
 
 const reply = (status) => Response.json({ ok: status === 200 }, { status });
 
 /** 1行の項目。改行などの制御文字は空白に変え、長すぎる分は切る。 */
-const line = (value, max) =>
+export const line = (value, max) =>
   typeof value === "string" ? value.replace(/\p{Cc}+/gu, " ").trim().slice(0, max) : "";
 
 /** Slackで特別な意味を持つ文字を、ただの文字にする。 */
-const escapeSlack = (text) =>
+export const escapeSlack = (text) =>
   text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 export function buildMessage(data) {
@@ -43,7 +43,10 @@ export function buildMessage(data) {
   return escapeSlack(lines.join("\n"));
 }
 
-export async function handleReserve(request, env) {
+export const handleReserve = (request, env) => handleForm(request, env, buildMessage, "reserve");
+
+/** フォームの内容を受け取り、build で作った文をSlackに届ける。感想フォーム(voice.js)と共通。 */
+export async function handleForm(request, env, build, label) {
   if (request.method !== "POST") return reply(405);
   if (request.headers.get("Origin") !== new URL(request.url).origin) return reply(403);
 
@@ -60,7 +63,7 @@ export async function handleReserve(request, env) {
   // 人には見えない欄が埋まっていたら自動の迷惑送信なので、送らずに終える
   if (data.website) return reply(200);
 
-  const text = buildMessage(data);
+  const text = build(data);
   if (!text) return reply(400);
 
   // 届け先の設定がまだのときは失敗を返し、画面でメールでの連絡を案内する
@@ -74,7 +77,7 @@ export async function handleReserve(request, env) {
     if (!sent.ok) throw new Error(`status ${sent.status}`);
   } catch (error) {
     // エラーの文に届け先のURLが入ることがあるので、種類だけを残す
-    console.error("reserve: Slackに届けられませんでした", error?.name ?? "");
+    console.error(`${label}: Slackに届けられませんでした`, error?.name ?? "");
     return reply(502);
   }
   return reply(200);

@@ -1,0 +1,93 @@
+/* 感想フォーム(voice.html)の見た目。色・文字・余白は tokens.css の値を使う */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: 400 var(--text-body)/var(--leading-body) var(--font-body);
+}
+[hidden] { display: none !important; }
+.voice-header { padding: var(--space-3) var(--gutter) 0; text-align: center; }
+.voice-header a { display: inline-block; }
+.voice-header img { display: block; }
+.voice { max-width: 720px; margin: 0 auto; padding: var(--space-4) var(--gutter) var(--section-space); }
+.voice h1 {
+  margin: 0 0 var(--space-3);
+  font: 500 var(--text-h2)/var(--leading-heading) var(--font-heading);
+  text-align: center;
+  word-break: auto-phrase;
+}
+.voice p { margin: 0 0 var(--space-2); text-wrap: pretty; }
+.voice .notice {
+  margin: var(--space-3) 0 var(--space-5);
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-bg-green);
+}
+.voice fieldset, .field { margin: 0 0 var(--space-4); padding: 0; border: 0; min-width: 0; }
+.voice legend, .field > label {
+  display: block;
+  margin-bottom: var(--space-1);
+  padding: 0;
+  font-size: var(--text-body);
+  font-weight: 500;
+  line-height: 1.7;
+}
+.must, .optional { margin-left: var(--space-1); font-size: var(--text-note); font-weight: 400; white-space: nowrap; }
+.must { color: #8A3323; }
+.optional { color: var(--color-text-sub); }
+.voice .help { margin-bottom: var(--space-1); color: var(--color-text-sub); font-size: var(--text-note); line-height: 1.7; }
+.field input, .field textarea {
+  display: block;
+  width: 100%;
+  min-height: var(--tap-min);
+  padding: 10px 12px;
+  border: 1px solid var(--color-text-sub);
+  border-radius: var(--radius);
+  background: var(--color-white);
+  color: var(--color-text);
+  font: 400 var(--text-input)/1.7 var(--font-body);
+}
+.field textarea { min-height: 112px; resize: vertical; }
+.choices { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+.choices label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--tap-min);
+  padding: 0 var(--space-2) 0 12px;
+  border: 1px solid var(--color-text-sub);
+  border-radius: var(--radius);
+  background: var(--color-white);
+  cursor: pointer;
+}
+.choices input { width: 20px; height: 20px; margin: 0; accent-color: var(--color-primary-dark); }
+.choices label:has(:checked) { border-color: var(--color-primary-dark); background: var(--color-bg-green); }
+.website { position: absolute; left: -9999px; }
+.notes { margin: 0 0 var(--space-3); padding-left: 1.3em; color: var(--color-text-sub); font-size: var(--text-note); line-height: 1.8; }
+.voice .error { padding: var(--space-2); border: 1px solid #8A3323; background: var(--color-white); color: #8A3323; }
+.error a, .voice-footer a { color: inherit; overflow-wrap: anywhere; }
+.button {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  min-height: 56px;
+  margin: 0 auto;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--color-primary-dark);
+  color: var(--color-white);
+  font: 500 var(--text-button)/1.5 var(--font-body);
+  cursor: pointer;
+}
+.button:hover { background: var(--color-text); }
+.button:disabled { opacity: .6; cursor: default; }
+:focus-visible { outline: 2px solid var(--color-primary-dark); outline-offset: 2px; }
+#after-send { padding: var(--space-4) 0; outline: 0; }
+.voice-footer {
+  padding: var(--space-4) var(--gutter);
+  background: var(--color-bg-ivory);
+  color: var(--color-text-sub);
+  font-size: var(--text-note);
+  text-align: center;
+}
+.voice-footer p { margin: 0 0 var(--space-1); }
