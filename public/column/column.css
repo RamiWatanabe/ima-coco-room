@@ -147,6 +147,7 @@
 .column-table {
   width: 100%;
   border-collapse: collapse;
+  margin-bottom: 20px;
   font-size: 14px;
   line-height: 1.7;
 }
@@ -212,6 +213,23 @@
 
 .column-author p {
   margin: 0;
+}
+
+.column-related {
+  font-size: 14px;
+  margin: 30px 0;
+}
+
+.column-related p {
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+
+.column-inner blockquote {
+  background: #F7F7F4;
+  border-left: 3px solid #b08a5a;
+  padding: 15px 20px;
+  margin: 0 0 20px;
 }
 
 .column-note {
