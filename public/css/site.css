@@ -364,6 +364,20 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .footer-policy p, .footer-note, .copyright { color: var(--color-text-sub); font-size: 13px; line-height: 1.8; }
 .footer-note, .copyright { margin-top: var(--space-2); text-align: center; }
 
+/* ---- スマホ(〜719px)。メニューの項目は1つずつカードにする ---- */
+@media (max-width: 719px) {
+  .menu-item, .menu-item:first-child { gap: 0; padding: 0; border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-white); overflow: hidden; }
+  .menu-item + .menu-item { margin-top: var(--space-3); }
+  .menu-photo img { display: block; aspect-ratio: 2; }
+  .menu-copy { padding: var(--space-3) var(--space-2) var(--space-2); }
+  .menu-item h2 { font-size: 22px; }
+  .menu-item .button { width: 100%; }
+  /* 料金とその説明をひとまとまりに見せ、線は別のコースとの間だけに引く */
+  .menu-prices .price-list:has(+ p) > .price-row:only-child { padding-bottom: 0; border-bottom: 0; }
+  .menu-prices > :last-child > .price-row:last-child { border-bottom: 0; }
+  .menu-prices > p { padding-block: var(--space-1) var(--space-2); }
+}
+
 /* ---- タブレット(720px〜) ---- */
 @media (min-width: 720px) {
   .service-grid { grid-template-columns: repeat(3, 1fr); }
