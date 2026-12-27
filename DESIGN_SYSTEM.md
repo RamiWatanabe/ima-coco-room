@@ -20,6 +20,7 @@ HPのすべてのページは、このルールと共通コンポーネントで
 | `public/css/site.css` | 共通コンポーネントの見た目 |
 | `public/js/site.js` | メニュー、写真スライダー、固定予約ボタンの動き |
 | `public/reserve-form.js`、`src/reserve.js` | 予約フォームの動きとSlackへの送信 |
+| `public/voice-form.js`、`src/voice.js` | 感想フォーム(`/voice`)の動きとSlackへの送信。URLを個別に送るページなので、HPからリンクせず、`noindex: yes` を外さず、サイトマップにも載せない |
 | `site/pages/` | 各ページの本文。**ページを直すときはここを直す** |
 | `site/partials/`、`site/layouts/` | 共通パーツと、ページの枠 |
 | `scripts/build.mjs` | `site/` から `public/` のHTMLを作る |

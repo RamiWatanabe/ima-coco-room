@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<!-- このファイルは自動で作られています。直すときは site/ の中を直し、node scripts/build.mjs を実行してください -->
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ご感想フォーム｜ヒーリングサロン imaここるーむ（イマココルーム）</title>
+<meta name="description" content="imaここるーむにお越しいただいた方に、ご感想をお聞きするフォームです。">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://ima-coco-room.com/voice">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ヒーリングサロン imaここるーむ">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="ご感想フォーム｜ヒーリングサロン imaここるーむ（イマココルーム）">
+<meta property="og:description" content="imaここるーむにお越しいただいた方に、ご感想をお聞きするフォームです。">
+<meta property="og:url" content="https://ima-coco-room.com/voice">
+<meta property="og:image" content="https://ima-coco-room.com/img/ogp.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="shortcut icon" href="/img/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Noto+Sans+JP:wght@400;500&family=Noto+Serif+JP:wght@500&display=swap">
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://ima-coco-room.com/"},{"@type":"ListItem","position":2,"name":"ご感想フォーム","item":"https://ima-coco-room.com/voice"}]}]}</script>
+<script src="/js/site.js" defer></script>
+<script src="/voice-form.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へ進む</a>
+<header class="site-header">
+<a class="site-logo" href="/"><img src="/img/logo.svg" width="116" height="76" alt="imaここるーむ トップページ"></a>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="nav-toggle-label">メニュー</span><span class="nav-toggle-icon" aria-hidden="true"></span></button>
+<nav class="site-nav" id="site-nav" aria-label="サイトのメニュー">
+<a href="/about">サロンについて</a>
+<a href="/menu">メニュー</a>
+<a href="/profile">セラピスト</a>
+<a href="/#first">初めての方へ</a>
+<a href="/column/">読みもの</a>
+<a href="/#access">アクセス</a>
+</nav>
+<a class="button header-reserve" href="/reserve">ご予約・お問い合わせ</a>
+</header>
+<main id="main">
+<header class="page-hero">
+<div class="page-hero-copy">
+<nav class="breadcrumb" aria-label="現在の場所"><a href="/">トップ</a><span aria-current="page">ご感想フォーム</span></nav>
+<p class="eyebrow">Voice</p>
+<h1>ご感想を<span class="phrase">お聞かせください</span></h1>
+<p class="page-hero-lead">先日はお越しいただき、ありがとうございました。</p>
+</div>
+
+</header>
+<section class="section section--green">
+<div class="narrow">
+<div class="reserve">
+<div id="before">
+<form id="voice-form">
+<div class="field">
+<label for="nickname">ニックネーム<span class="must">必須</span></label>
+<p class="help">ホームページに、このまま載ります。</p>
+<input id="nickname" name="nickname" type="text" maxlength="30" autocomplete="off" required>
+</div>
+
+<div class="field">
+<label for="review">ご感想<span class="must">必須</span></label>
+<p class="help">お部屋の雰囲気や過ごした時間など、ご自由にお書きください。ご病気や症状、お薬のことは、書かないようお願いいたします。</p>
+<textarea id="review" name="review" maxlength="1000" required></textarea>
+</div>
+
+<fieldset>
+<legend>掲載の同意<span class="must">必須</span></legend>
+<p class="help">ニックネームとご感想を、imaここるーむのホームページに載せます。ほかの場所には使いません。載せたあとでも、<span class="phrase">imacoco.lovingpresence@gmail.com</span> にご連絡いただければ取り下げます。</p>
+<div class="choices">
+<label><input type="checkbox" id="consent" name="consent" value="同意する" required>掲載に同意する</label>
+</div>
+</fieldset>
+
+<div class="website" aria-hidden="true">
+<label for="website">この欄は空のままにしてください</label>
+<input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+</div>
+
+<p id="voice-error" class="error" role="alert" hidden></p>
+<button id="voice-send" class="button" type="submit">この内容で送る</button>
+</form>
+</div>
+
+<div id="after" tabindex="-1" hidden>
+<h3>送りました。ありがとうございます。</h3>
+<p>いただいたご感想は、大切に読ませていただきます。</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="container">
+<div class="footer-info">
+<a class="footer-logo" href="/"><img src="/img/logo.svg" width="120" height="79" alt="imaここるーむ トップページ" loading="lazy"></a>
+<div>
+<h2>ヒーリングサロン imaここるーむ</h2>
+<p>東京都港区南青山<br><span class="note">※住所の詳細は、ご予約された方に直接お伝えさせていただいております。</span></p>
+<p>［ 営業時間 ］10 : 00 〜 20 : 00<br>［ アクセス ］「表参道駅」 A4出口より徒歩 6分</p>
+</div>
+<div class="footer-company">
+<h2>KANON Co.,Ltd.</h2>
+<p>〒107-0062<br>東京都港区南青山4-20-3<br>CEO　YOICHI NISHIZAWA</p>
+</div>
+</div>
+<nav class="footer-nav" aria-label="フッターのメニュー">
+<a href="/about">サロンについて</a>
+<a href="/menu">メニュー</a>
+<a href="/profile">セラピスト</a>
+<a href="/#first">初めての方へ</a>
+<a href="/column/">読みもの</a>
+<a href="/reserve">ご予約</a>
+</nav>
+<div class="footer-policy">
+<h2>守秘義務と個人情報の管理について</h2>
+<p>ご相談された内容、セッション内で交わされた会話の内容につきましては、秘密を厳守し、ご本人の承諾無しに、他言しないことをお約束致します。また、お預かりした住所や電話番号などは、個人情報保護法に則り、厳重に管理いたします。セッション業務以外に使用することはございません。</p>
+</div>
+<p class="footer-note">当サロンは医療機関ではありません。セッションは診断や治療の代わりとなるものではありません。</p>
+<p class="copyright">Copyright©&nbsp;imaここるーむ. All rights Reserved.</p>
+</div>
+</footer>
+</body>
+</html>
