@@ -1,0 +1,9 @@
+<header class="page-hero{{#if photo}} has-photo{{/if}}">
+<div class="page-hero-copy">
+<nav class="breadcrumb" aria-label="現在の場所"><a href="/">トップ</a>{{#if parent}}<a href="{{parentUrl}}">{{parent}}</a>{{/if}}<span aria-current="page">{{crumb}}</span></nav>
+<p class="eyebrow">{{eyebrow}}</p>
+<h1>{{heading}}</h1>
+{{#if lead}}<p class="page-hero-lead">{{lead}}</p>{{/if}}
+</div>
+{{#if photo}}{{img name="{{photo}}" alt="{{photoAlt}}" sizes="(min-width: 1024px) 52vw, 100vw" eager="1"}}{{/if}}
+</header>

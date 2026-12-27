@@ -16,9 +16,9 @@
     function update() {
         var yes = form.publish.value === 'はい';
         var display = form.display.value;
-        $('display-fields').hidden = !yes;
+        $('display-field').hidden = !yes;
         $('display-0').required = yes;
-        $('label-field').hidden = !LABEL_HELP[display];
+        $('label-field').hidden = !yes || !LABEL_HELP[display];
         $('label-help').textContent = LABEL_HELP[display] || '';
         $('voice-name').required = yes;
         $('voice-email').required = yes;
@@ -64,13 +64,13 @@
             var yes = data.publish === 'はい';
             $('after-yes').hidden = !yes;
             $('after-no').hidden = yes;
-            $('before-send').hidden = true;
-            var after = $('after-send');
+            $('before').hidden = true;
+            var after = $('after');
             after.hidden = false;
             form.reset();
             update();
             after.focus({ preventScroll: true });
-            window.scrollTo(0, 0);
+            after.scrollIntoView();
         }).catch(function () {
             showError('送れませんでした。書いた内容はこの画面に残っています。少し待ってもう一度押すか、こちらにメールでお送りください。 ', true);
         }).then(function () {

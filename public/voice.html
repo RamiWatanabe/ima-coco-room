@@ -1,111 +1,171 @@
 <!DOCTYPE html>
+<!-- このファイルは自動で作られています。直すときは site/ の中を直し、node scripts/build.mjs を実行してください -->
 <html lang="ja">
-    <head>
-        <meta charset="UTF-8">
-        <title>ご感想フォーム｜ヒーリングサロン imaここるーむ（イマココルーム）</title>
-        <!-- お客様に個別にURLを送るページ。HPからはリンクせず、検索にも出さない -->
-        <meta name="robots" content="noindex, nofollow">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <link rel="shortcut icon" href="/img/favicon.ico">
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500&family=Noto+Serif+JP:wght@400;500&display=swap">
-        <link rel="stylesheet" href="/css/tokens.css">
-        <link rel="stylesheet" href="/css/voice.css">
-    </head>
-    <body>
-        <header class="voice-header">
-            <a href="/"><img src="/img/logo.svg" width="120" height="77" alt="imaここるーむ"></a>
-        </header>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ご感想フォーム｜ヒーリングサロン imaここるーむ（イマココルーム）</title>
+<meta name="description" content="imaここるーむにお越しいただいた方に、ご感想をお聞きするフォームです。">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://ima-coco-room.com/voice">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ヒーリングサロン imaここるーむ">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="ご感想フォーム｜ヒーリングサロン imaここるーむ（イマココルーム）">
+<meta property="og:description" content="imaここるーむにお越しいただいた方に、ご感想をお聞きするフォームです。">
+<meta property="og:url" content="https://ima-coco-room.com/voice">
+<meta property="og:image" content="https://ima-coco-room.com/img/ogp.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="shortcut icon" href="/img/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Noto+Sans+JP:wght@400;500&family=Noto+Serif+JP:wght@500&display=swap">
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://ima-coco-room.com/"},{"@type":"ListItem","position":2,"name":"ご感想フォーム","item":"https://ima-coco-room.com/voice"}]}]}</script>
+<script src="/js/site.js" defer></script>
+<script src="/voice-form.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へ進む</a>
+<header class="site-header">
+<a class="site-logo" href="/"><img src="/img/logo.svg" width="116" height="76" alt="imaここるーむ トップページ"></a>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="nav-toggle-label">メニュー</span><span class="nav-toggle-icon" aria-hidden="true"></span></button>
+<nav class="site-nav" id="site-nav" aria-label="サイトのメニュー">
+<a href="/about">サロンについて</a>
+<a href="/menu">メニュー</a>
+<a href="/profile">セラピスト</a>
+<a href="/#first">初めての方へ</a>
+<a href="/column/">読みもの</a>
+<a href="/#access">アクセス</a>
+</nav>
+<a class="button header-reserve" href="/reserve">ご予約・お問い合わせ</a>
+</header>
+<main id="main">
+<header class="page-hero">
+<div class="page-hero-copy">
+<nav class="breadcrumb" aria-label="現在の場所"><a href="/">トップ</a><span aria-current="page">ご感想フォーム</span></nav>
+<p class="eyebrow">Voice</p>
+<h1>ご感想を<span class="phrase">お聞かせください</span></h1>
+<p class="page-hero-lead">先日はお越しいただき、ありがとうございました。初めて来られる方にサロンの雰囲気をお伝えするため、ご感想をお聞きしています。</p>
+</div>
 
-        <main class="voice">
-            <div id="before-send">
-                <h1>ご感想をお聞かせください</h1>
-                <p>先日はお越しいただき、ありがとうございました。初めて来られる方にサロンの雰囲気をお伝えするため、ご感想をお聞きしています。</p>
-                <p>書きやすい質問だけで結構です。良かったことも、気になったことも、そのままお書きください。</p>
-                <p class="notice">ご病気や症状、お薬のことは、書かないようお願いいたします。</p>
+</header>
+<section class="section section--green">
+<div class="narrow">
+<div class="reserve">
+<div id="before">
+<form id="voice-form">
+<p>書きやすい質問だけで結構です。良かったことも、気になったことも、そのままお書きください。</p>
+<p class="reserve-status">ご病気や症状、お薬のことは、書かないようお願いいたします。</p>
 
-                <form id="voice-form">
-                    <div class="field">
-                        <label for="q-before">サロンに来る前に、気になっていたことや迷っていたことはありましたか？</label>
-                        <textarea id="q-before" name="before" maxlength="1000"></textarea>
-                    </div>
-                    <div class="field">
-                        <label for="q-stay">お部屋の雰囲気や、過ごした時間はいかがでしたか？</label>
-                        <textarea id="q-stay" name="stay" maxlength="1000"></textarea>
-                    </div>
-                    <div class="field">
-                        <label for="q-guide">説明や進め方で、分かりやすかったこと、分かりにくかったことはありますか？</label>
-                        <textarea id="q-guide" name="guide" maxlength="1000"></textarea>
-                    </div>
-                    <div class="field">
-                        <label for="q-advice">初めての方に、伝えておきたいことはありますか？</label>
-                        <textarea id="q-advice" name="advice" maxlength="1000"></textarea>
-                    </div>
+<div class="field">
+<label for="q-before">サロンに来る前に、気になっていたことや迷っていたことはありましたか？</label>
+<textarea id="q-before" name="before" maxlength="1000"></textarea>
+</div>
 
-                    <fieldset>
-                        <legend>ホームページに載せてもよいですか？<span class="must">必須</span></legend>
-                        <p class="help">載せる前に、文章とお名前の出し方をメールで見ていただきます。お返事をいただくまで載せません。</p>
-                        <div class="choices">
-                            <label><input type="radio" id="publish-yes" name="publish" value="はい" required>載せてもよい</label>
-                            <label><input type="radio" id="publish-no" name="publish" value="いいえ" required>載せないでほしい</label>
-                        </div>
-                    </fieldset>
+<div class="field">
+<label for="q-stay">お部屋の雰囲気や、過ごした時間はいかがでしたか？</label>
+<textarea id="q-stay" name="stay" maxlength="1000"></textarea>
+</div>
 
-                    <div id="display-fields" hidden>
-                        <fieldset>
-                            <legend>お名前の出し方<span class="must">必須</span></legend>
-                            <div class="choices">
-                                <label><input type="radio" id="display-0" name="display" value="匿名">匿名</label>
-                                <label><input type="radio" id="display-1" name="display" value="イニシャル">イニシャル</label>
-                                <label><input type="radio" id="display-2" name="display" value="年代">年代</label>
-                                <label><input type="radio" id="display-3" name="display" value="イニシャルと年代">イニシャルと年代</label>
-                            </div>
-                        </fieldset>
-                        <div class="field" id="label-field" hidden>
-                            <label for="label">載せる表記</label>
-                            <p class="help" id="label-help"></p>
-                            <input id="label" name="label" type="text" maxlength="30" autocomplete="off" aria-describedby="label-help">
-                        </div>
-                    </div>
+<div class="field">
+<label for="q-guide">説明や進め方で、分かりやすかったこと、分かりにくかったことはありますか？</label>
+<textarea id="q-guide" name="guide" maxlength="1000"></textarea>
+</div>
 
-                    <div class="field">
-                        <label for="voice-name">お名前<span class="must" data-contact>必須</span><span class="optional" data-optional>任意</span></label>
-                        <p class="help">ホームページには出ません。</p>
-                        <input id="voice-name" name="name" type="text" maxlength="60" autocomplete="name">
-                    </div>
-                    <div class="field">
-                        <label for="voice-email">メールアドレス<span class="must" data-contact>必須</span><span class="optional" data-optional>任意</span></label>
-                        <p class="help">掲載前の確認にだけ使います。ホームページには出ません。</p>
-                        <input id="voice-email" name="email" type="email" maxlength="200" autocomplete="email">
-                    </div>
+<div class="field">
+<label for="q-advice">初めての方に、伝えておきたいことはありますか？</label>
+<textarea id="q-advice" name="advice" maxlength="1000"></textarea>
+</div>
 
-                    <div class="website" aria-hidden="true">
-                        <label for="website">この欄は空のままにしてください</label>
-                        <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
-                    </div>
+<fieldset>
+<legend>ホームページに載せてもよいですか？<span class="must">必須</span></legend>
+<p class="help">載せる前に、文章とお名前の出し方をメールで見ていただきます。お返事をいただくまで載せません。</p>
+<div class="choices">
+<label><input type="radio" id="publish-yes" name="publish" value="はい" required>載せてもよい</label>
+<label><input type="radio" id="publish-no" name="publish" value="いいえ" required>載せないでほしい</label>
+</div>
+</fieldset>
 
-                    <ul class="notes">
-                        <li>書くかどうかはご自由です。今後のご予約やセッションには影響しません。</li>
-                        <li>載せる場所は、imaここるーむのホームページだけです。</li>
-                        <li>載せたあとでも、ご連絡いただければ取り下げます。</li>
-                    </ul>
-                    <p id="voice-error" class="error" role="alert" hidden></p>
-                    <button id="voice-send" class="button" type="submit">この内容で送る</button>
-                </form>
-            </div>
+<fieldset id="display-field" hidden>
+<legend>お名前の出し方<span class="must">必須</span></legend>
+<div class="choices">
+<label><input type="radio" id="display-0" name="display" value="匿名">匿名</label>
+<label><input type="radio" id="display-1" name="display" value="イニシャル">イニシャル</label>
+<label><input type="radio" id="display-2" name="display" value="年代">年代</label>
+<label><input type="radio" id="display-3" name="display" value="イニシャルと年代">イニシャルと年代</label>
+</div>
+</fieldset>
 
-            <div id="after-send" tabindex="-1" hidden>
-                <h1>送りました。<br>ありがとうございます。</h1>
-                <p id="after-yes">載せる場合は、先に文章とお名前の出し方をメールでお送りします。お返事をいただくまで載せません。</p>
-                <p id="after-no">いただいたご感想は、サロンの中だけで大切に読ませていただきます。ホームページには載せません。</p>
-            </div>
-        </main>
+<div class="field" id="label-field" hidden>
+<label for="label">載せる表記</label>
+<p class="help" id="label-help"></p>
+<input id="label" name="label" type="text" maxlength="30" autocomplete="off" aria-describedby="label-help">
+</div>
 
-        <footer class="voice-footer">
-            <p>ヒーリングサロン imaここるーむ<br>東京都港区南青山</p>
-            <p>お問い合わせ：<a href="mailto:imacoco.lovingpresence@gmail.com">imacoco.lovingpresence@gmail.com</a></p>
-        </footer>
-        <script src="/voice-form.js"></script>
-    </body>
+<div class="field">
+<label for="voice-name">お名前<span class="must" data-contact hidden>必須</span><span data-optional>（任意）</span></label>
+<p class="help">ホームページには出ません。</p>
+<input id="voice-name" name="name" type="text" maxlength="60" autocomplete="name">
+</div>
+
+<div class="field">
+<label for="voice-email">メールアドレス<span class="must" data-contact hidden>必須</span><span data-optional>（任意）</span></label>
+<p class="help">掲載前の確認にだけ使います。ホームページには出ません。</p>
+<input id="voice-email" name="email" type="email" maxlength="200" autocomplete="email">
+</div>
+
+<div class="website" aria-hidden="true">
+<label for="website">この欄は空のままにしてください</label>
+<input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+</div>
+
+<p class="notice">書くかどうかはご自由です。今後のご予約やセッションには影響しません。載せる場所は、imaここるーむのホームページだけです。載せたあとでも、ご連絡いただければ取り下げます。</p>
+<p id="voice-error" class="error" role="alert" hidden></p>
+<button id="voice-send" class="button" type="submit">この内容で送る</button>
+<p class="notice">フォームで送れないときは、<span class="phrase">imacoco.lovingpresence@gmail.com</span> までご連絡ください。</p>
+</form>
+</div>
+
+<div id="after" tabindex="-1" hidden>
+<h3>送りました。ありがとうございます。</h3>
+<p id="after-yes">載せる場合は、先に文章とお名前の出し方をメールでお送りします。お返事をいただくまで載せません。</p>
+<p id="after-no">いただいたご感想は、サロンの中だけで大切に読ませていただきます。ホームページには載せません。</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="container">
+<div class="footer-info">
+<a class="footer-logo" href="/"><img src="/img/logo.svg" width="120" height="79" alt="imaここるーむ トップページ" loading="lazy"></a>
+<div>
+<h2>ヒーリングサロン imaここるーむ</h2>
+<p>東京都港区南青山<br><span class="note">※住所の詳細は、ご予約された方に直接お伝えさせていただいております。</span></p>
+<p>［ 営業時間 ］10 : 00 〜 20 : 00<br>［ アクセス ］「表参道駅」 A4出口より徒歩 6分</p>
+</div>
+<div class="footer-company">
+<h2>KANON Co.,Ltd.</h2>
+<p>〒107-0062<br>東京都港区南青山4-20-3<br>CEO　YOICHI NISHIZAWA</p>
+</div>
+</div>
+<nav class="footer-nav" aria-label="フッターのメニュー">
+<a href="/about">サロンについて</a>
+<a href="/menu">メニュー</a>
+<a href="/profile">セラピスト</a>
+<a href="/#first">初めての方へ</a>
+<a href="/column/">読みもの</a>
+<a href="/reserve">ご予約</a>
+</nav>
+<div class="footer-policy">
+<h2>守秘義務と個人情報の管理について</h2>
+<p>ご相談された内容、セッション内で交わされた会話の内容につきましては、秘密を厳守し、ご本人の承諾無しに、他言しないことをお約束致します。また、お預かりした住所や電話番号などは、個人情報保護法に則り、厳重に管理いたします。セッション業務以外に使用することはございません。</p>
+</div>
+<p class="footer-note">当サロンは医療機関ではありません。セッションは診断や治療の代わりとなるものではありません。</p>
+<p class="copyright">Copyright©&nbsp;imaここるーむ. All rights Reserved.</p>
+</div>
+</footer>
+</body>
 </html>
