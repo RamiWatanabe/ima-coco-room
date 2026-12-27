@@ -255,3 +255,77 @@
   padding-left: 20px;
   padding-right: 20px;
 }
+/* トップページのフォームは、まわりと釣り合うように小さめにする */
+.sec-contact-white .reserve fieldset,
+.sec-contact-white .reserve .field {
+  margin-bottom: 16px;
+}
+.sec-contact-white .reserve legend,
+.sec-contact-white .reserve .field > label {
+  margin-bottom: 2px;
+}
+.sec-contact-white .reserve .help,
+.sec-contact-white .reserve .small {
+  margin-bottom: 6px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.sec-contact-white .reserve input:not([type=radio]),
+.sec-contact-white .reserve select,
+.sec-contact-white .reserve .choices label {
+  min-height: 44px;
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+.sec-contact-white .reserve textarea {
+  display: block;
+  min-height: 88px;
+}
+.sec-contact-white .reserve .btn-reserve {
+  max-width: 264px;
+  margin: 16px auto 0;
+}
+@media screen and (min-width: 769px) {
+  .sec-contact-white {
+    width: 760px;
+    padding-top: 24px;
+    padding-bottom: 20px;
+  }
+  .sec-contact {
+    padding: 80px 0 50px;
+  }
+  .sec-contact-white .wid_120 {
+    width: 90px;
+  }
+  .sec-contact-white .sec-contact-tel {
+    margin: 4px 0;
+    line-height: 1.7;
+  }
+  .sec-contact-white .reserve {
+    max-width: 660px;
+    padding-bottom: 10px;
+  }
+  .sec-contact-white .reserve form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 24px;
+  }
+  .sec-contact-white .reserve form > * {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+  .sec-contact-white .reserve .half {
+    grid-column: auto;
+  }
+  .sec-contact-white .reserve input:not([type=radio]),
+  .sec-contact-white .reserve select,
+  .sec-contact-white .reserve .choices label {
+    min-height: 38px;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .sec-contact-white .reserve textarea {
+    min-height: 76px;
+    font-size: 14px;
+  }
+}
