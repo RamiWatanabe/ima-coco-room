@@ -1,4 +1,5 @@
-// 申し込みフォーム(public/reserve.html)の内容を、サロンのメールに届ける。
+// 申し込みフォーム(public/reserve.html)の内容を、Slackのチャンネルに届ける。
+// 届け先は、Cloudflareのシークレット SLACK_WEBHOOK_URL に入れる(コードには書かない)。
 // お客様の情報はどこにも保存せず、記録(ログ)にも残さない。
 const GENDERS = ["女性", "男性", "答えない"];
 const EMAIL = /^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/;
@@ -10,7 +11,11 @@ const reply = (status) => Response.json({ ok: status === 200 }, { status });
 const line = (value, max) =>
   typeof value === "string" ? value.replace(/\p{Cc}+/gu, " ").trim().slice(0, max) : "";
 
-export function buildMail(data) {
+/** Slackで特別な意味を持つ文字を、ただの文字にする。 */
+const escapeSlack = (text) =>
+  text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+export function buildMessage(data) {
   const name = line(data.name, 60);
   const email = line(data.email, 200);
   const introducer = line(data.introducer, 60);
@@ -18,24 +23,24 @@ export function buildMail(data) {
   if (!name || !EMAIL.test(email) || !GENDERS.includes(data.gender)) return null;
   const message = typeof data.message === "string" ? data.message.trim().slice(0, 1000) : "";
 
-  return {
-    replyTo: email,
-    subject: `【申し込み】${name}様`,
-    text: [
-      "ホームページから申し込みがありました。まだ予約は決まっていません。",
-      "このメールに返信すると、お客様に届きます。",
-      "",
-      `お名前: ${name}`,
-      `メール: ${email}`,
-      `性別: ${data.gender}`,
-      ...(data.gender === "男性" ? [`ご紹介者: ${introducer || "記入なし（初めての方なら、ご紹介者の確認が必要です）"}`] : []),
-      "",
-      "ご希望の日時・伝えておきたいこと:",
-      message || "記入なし",
-      "",
-      `知ったきっかけ: ${line(data.source, 30) || "未回答"}`,
-    ].join("\n"),
-  };
+  const lines = [
+    "ホームページから申し込みがありました。まだ予約は決まっていません。",
+    "お返事は、下のメールアドレスに送ってください。",
+    "",
+    `お名前: ${name}`,
+    `メール: ${email}`,
+    `性別: ${data.gender}`,
+    "",
+    "ご希望の日時・伝えておきたいこと:",
+    message || "記入なし",
+    "",
+    `知ったきっかけ: ${line(data.source, 30) || "未回答"}`,
+  ];
+  if (data.gender === "男性") {
+    const note = "記入なし（初めての方なら、ご紹介者の確認が必要です）";
+    lines.splice(6, 0, `ご紹介者: ${introducer || note}`);
+  }
+  return escapeSlack(lines.join("\n"));
 }
 
 export async function handleReserve(request, env) {
@@ -55,15 +60,21 @@ export async function handleReserve(request, env) {
   // 人には見えない欄が埋まっていたら自動の迷惑送信なので、送らずに終える
   if (data.website) return reply(200);
 
-  const mail = buildMail(data);
-  if (!mail) return reply(400);
+  const text = buildMessage(data);
+  if (!text) return reply(400);
 
-  // メールの設定がまだのときは失敗を返し、画面でメールでの連絡を案内する
-  if (!env.EMAIL || !env.RESERVE_FROM || !env.RESERVE_TO) return reply(503);
+  // 届け先の設定がまだのときは失敗を返し、画面でメールでの連絡を案内する
+  if (!env.SLACK_WEBHOOK_URL) return reply(503);
   try {
-    await env.EMAIL.send({ from: env.RESERVE_FROM, to: env.RESERVE_TO, ...mail });
+    const sent = await fetch(env.SLACK_WEBHOOK_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text, mrkdwn: false }),
+    });
+    if (!sent.ok) throw new Error(`status ${sent.status}`);
   } catch (error) {
-    console.error("reserve: メールを送れませんでした", error?.code ?? "");
+    // エラーの文に届け先のURLが入ることがあるので、種類だけを残す
+    console.error("reserve: Slackに届けられませんでした", error?.name ?? "");
     return reply(502);
   }
   return reply(200);
