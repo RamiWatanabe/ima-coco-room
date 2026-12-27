@@ -1,0 +1,254 @@
+/*読みもの(記事の一覧と記事)*/
+.column-lead {
+  text-align: center;
+  padding: 0 25px 40px;
+  margin: 0;
+  background: #fff;
+}
+
+.column-list {
+  list-style: none;
+  max-width: 940px;
+  margin: 0 auto;
+  padding: 40px 25px 60px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 30px;
+}
+
+.column-card {
+  height: 100%;
+  background: #fff;
+  border: 1px solid #e8e8e8;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.column-card img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+}
+
+.column-card-text {
+  padding: 15px 20px 20px;
+}
+
+.column-card h2 {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.6;
+  margin: 5px 0 8px;
+}
+
+.column-card p {
+  margin: 0;
+  line-height: 1.8;
+}
+
+.column-tag {
+  display: inline-block;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #503F33;
+  background: #f6efe3;
+  border-radius: 4px;
+  padding: 2px 10px;
+}
+
+.column-article {
+  background: #fff;
+}
+
+.column-inner {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 30px 25px 60px;
+  font-size: 16px;
+}
+
+.column-inner strong {
+  font-weight: 700;
+}
+
+.column-inner a {
+  display: inline;
+  text-decoration: underline;
+}
+
+.column-path {
+  font-size: 12px;
+  margin: 0 0 20px;
+}
+
+.column-inner h1 {
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.5;
+  margin: 10px 0 25px;
+}
+
+.column-inner h2 {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #503F33;
+  border-bottom: 1px solid #b5b5b5;
+  padding-bottom: 8px;
+  margin: 60px 0 20px;
+  scroll-margin-top: 80px;
+}
+
+.column-inner h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 35px 0 10px;
+}
+
+.column-inner p {
+  margin: 0 0 20px;
+}
+
+.column-inner ul,
+.column-inner ol {
+  padding-left: 1.5em;
+  margin: 0 0 20px;
+}
+
+.column-inner li {
+  margin-bottom: 6px;
+}
+
+.column-photo {
+  width: 100%;
+  max-height: 380px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 30px;
+}
+
+.column-toc {
+  background: #F7F7F4;
+  border-radius: 12px;
+  padding: 20px 25px;
+  margin: 30px 0;
+  font-size: 14px;
+}
+
+.column-toc p {
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+
+.column-toc ol {
+  margin: 0;
+}
+
+.column-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.column-table th,
+.column-table td {
+  border: 1px solid #d9d4cf;
+  padding: 10px;
+  text-align: left;
+  vertical-align: top;
+  font-weight: 300;
+}
+
+.column-table thead th {
+  background: #503F33;
+  color: #fff;
+}
+
+.column-table tbody th {
+  background: #F7F7F4;
+  width: 20%;
+}
+
+.column-cta {
+  background: #f6efe3;
+  border-radius: 12px;
+  padding: 30px 25px;
+  margin-top: 60px;
+}
+
+.column-cta h2 {
+  border: none;
+  padding: 0;
+  margin: 0 0 15px;
+}
+
+.column-cta .btn-main,
+.column-cta .btn-sub {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  margin: 15px 0 0;
+}
+
+.column-author {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  border: 1px solid #e8e8e8;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 40px 0 20px;
+  font-size: 14px;
+}
+
+.column-author img {
+  width: 80px;
+  height: 80px;
+  flex: none;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.column-author p {
+  margin: 0;
+}
+
+.column-note {
+  font-size: 12px;
+  color: #6c6c6c;
+}
+
+/*下書きのあいだだけ使う、お母さんの言葉が入る場所の印*/
+.column-todo {
+  border: 2px dashed #b08a5a;
+  border-radius: 8px;
+  background: #fffaf2;
+  padding: 15px 20px;
+}
+
+@media screen and (max-width: 768px) {
+  .column-list {
+    padding-top: 30px;
+  }
+  .column-inner {
+    padding-top: 80px;
+  }
+  .column-inner h1 {
+    font-size: 23px;
+  }
+  .column-inner h2 {
+    font-size: 20px;
+  }
+  .column-table {
+    font-size: 13px;
+  }
+  .column-table th,
+  .column-table td {
+    padding: 8px;
+  }
+  .column-table thead th {
+    font-size: 12px;
+    padding: 8px 5px;
+  }
+}
