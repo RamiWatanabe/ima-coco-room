@@ -272,3 +272,24 @@
   font-size: 14px;
   line-height: 1.8;
 }
+
+/* 予約の案内。中身が増えても背景からはみ出さないように、背景の高さを中身に合わせる */
+.sec-contact {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: auto;
+  min-height: 500px;
+  padding: 60px 0;
+}
+.sec-contact-contents {
+  position: relative;
+  top: auto;
+  left: auto;
+  transform: none;
+}
+.sec-contact-white {
+  box-sizing: border-box;
+  max-width: calc(100vw - 30px);
+}
