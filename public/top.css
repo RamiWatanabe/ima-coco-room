@@ -2,11 +2,10 @@
 .hero,
 .hero-nes,
 .reserve {
-  --brown: #503F33;
-  --mincho: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", "Noto Serif CJK JP", serif;
-  color: var(--brown);
-  font-weight: 400;
-  line-height: 1.9;
+  color: #333;
+  font-size: 14px;
+  font-weight: 200;
+  line-height: 2;
 }
 .hero *,
 .hero-nes *,
@@ -32,13 +31,12 @@
 }
 .hero-lead {
   margin: 0;
-  font-size: 15px;
 }
 .hero-title {
   margin: 4px 0 14px;
-  font-family: var(--mincho);
+  color: #503F33;
   font-size: 34px;
-  font-weight: 400;
+  font-weight: 200;
   line-height: 1.4;
 }
 .hero-title span {
@@ -46,22 +44,24 @@
 }
 .hero-note {
   margin: 0 0 22px;
-  font-size: 15px;
 }
 .hero .btn-reserve {
-  max-width: 340px;
+  max-width: 264px;
 }
 
+/* 色、影、文字は、もとからある .btn-main と同じ */
 .btn-reserve {
   display: block;
   width: 100%;
-  padding: 15px 20px;
+  padding: 8px 20px;
   border: 0;
   background-color: #503F33;
-  color: #fff;
+  box-shadow: 0px 2px 5px 2px rgb(0 0 0 / 15%);
+  color: white;
   font: inherit;
-  font-size: 16px;
-  line-height: 1.5;
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 28px;
   text-align: center;
   cursor: pointer;
 }
@@ -70,7 +70,7 @@
   cursor: default;
 }
 .sec-contact-white .btn-reserve {
-  width: 260px;
+  width: 264px;
   margin: 0 auto 16px;
 }
 
@@ -89,14 +89,14 @@
 }
 .hero-nes h2 {
   margin: 0 0 10px;
-  font-family: var(--mincho);
-  font-size: 24px;
-  font-weight: 400;
-  line-height: 1.5;
+  color: #503F33;
+  font-family: "Hiragino Kaku Gothic ProN", "メイリオ", sans-serif;
+  font-size: 20px;
+  font-weight: 100;
+  line-height: 1.8;
 }
 .hero-nes p {
   margin: 0 0 18px;
-  font-size: 15px;
 }
 .hero-nes ul {
   margin: 0 0 22px;
@@ -109,15 +109,13 @@
   justify-content: space-between;
   padding: 9px 0;
   border-bottom: 1px solid #ddd6ce;
-  font-size: 15px;
 }
-.hero-nes .text-link {
-  display: inline-block;
-  padding: 10px 0;
-  color: #503F33;
-  font-size: 15px;
-  text-decoration: underline;
-  text-underline-offset: 4px;
+.hero-nes .btn-reserve,
+.hero-nes .btn-sub {
+  width: 264px;
+  margin: 0 0 16px;
+  padding: 8px 20px;
+  line-height: 28px;
 }
 
 @media screen and (min-width: 769px) {
@@ -164,7 +162,7 @@
 .reserve h3 {
   margin: 0 0 12px;
   font-size: 20px;
-  font-weight: 400;
+  font-weight: 200;
   line-height: 1.5;
 }
 .reserve p {
@@ -173,13 +171,13 @@
 .reserve .notice {
   margin: 0 0 30px;
   padding: 16px 18px;
-  background-color: #fff;
+  background-color: #F7F7F4;
   font-size: 14px;
 }
 .reserve .notice strong {
   display: block;
   font-size: 16px;
-  font-weight: 400;
+  font-weight: 200;
 }
 .reserve fieldset,
 .reserve .field {
@@ -192,13 +190,13 @@
   display: block;
   margin-bottom: 6px;
   padding: 0;
-  font-weight: 400;
+  font-weight: 200;
 }
 .reserve .must {
   margin-left: 8px;
   color: #a3432f;
   font-size: 13px;
-  font-weight: 400;
+  font-weight: 200;
 }
 .reserve .help {
   margin: 0 0 8px;
