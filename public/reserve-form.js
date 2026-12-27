@@ -1,0 +1,55 @@
+// 申し込みフォーム(reserve.html、index.html、sp.html)の動き
+(function () {
+    var MAIL = 'imacoco.lovingpresence@gmail.com';
+    var form = document.getElementById('form');
+    var error = document.getElementById('error');
+    var send = document.getElementById('send');
+    var introducer = document.getElementById('introducer');
+
+    // 男性にだけ、ご紹介者のお名前の欄を出す
+    function updateIntroducer() {
+        var shown = form.gender.value === '男性';
+        document.getElementById('introducer-field').hidden = !shown;
+        if (!shown) introducer.value = '';
+    }
+    form.addEventListener('change', updateIntroducer);
+    updateIntroducer();
+
+    function showError() {
+        var body = ['お名前: ' + form.name.value, '性別: ' + form.gender.value];
+        if (introducer.value) body.push('ご紹介者: ' + introducer.value);
+        body.push('', 'ご希望の日時・伝えておきたいこと:', form.message.value);
+        var link = document.createElement('a');
+        link.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('予約の申し込み') + '&body=' + encodeURIComponent(body.join('\n'));
+        link.textContent = MAIL;
+        error.textContent = '送れませんでした。お手数ですが、こちらにメールでお送りください。 ';
+        error.appendChild(link);
+        error.hidden = false;
+    }
+
+    form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        error.hidden = true;
+        send.disabled = true;
+        send.textContent = '送っています…';
+        var data = {};
+        new FormData(form).forEach(function (value, key) { data[key] = value; });
+        fetch('/api/reserve', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        }).then(function (response) {
+            if (!response.ok) throw new Error(response.status);
+            document.getElementById('sent-to').textContent = data.email;
+            document.getElementById('before').hidden = true;
+            var after = document.getElementById('after');
+            after.hidden = false;
+            form.reset();
+            after.focus({ preventScroll: true });
+            after.scrollIntoView();
+        }).catch(showError).then(function () {
+            send.disabled = false;
+            send.textContent = 'この内容で送る';
+        });
+    });
+})();

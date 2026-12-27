@@ -69,11 +69,6 @@
   opacity: 0.6;
   cursor: default;
 }
-.sec-contact-white .btn-reserve {
-  width: 264px;
-  margin: 0 auto 16px;
-}
-
 /* 最初の画面のすぐ下のNES紹介 */
 .hero-nes {
   background-color: #fff;
@@ -281,7 +276,7 @@
   justify-content: center;
   height: auto;
   min-height: 500px;
-  padding: 60px 0;
+  padding: 90px 0 60px;
 }
 .sec-contact-contents {
   position: relative;
@@ -292,4 +287,26 @@
 .sec-contact-white {
   box-sizing: border-box;
   max-width: calc(100vw - 30px);
+}
+/* トップページの予約の案内に入れたフォーム */
+.sec-contact-white {
+  background-color: rgba(255,255,255,0.92);
+}
+.sec-contact-white .reserve {
+  padding-top: 10px;
+  padding-bottom: 20px;
+  text-align: left;
+}
+#after {
+  scroll-margin-top: 90px;
+}
+#after:focus {
+  outline: none;
+}
+.sec-contact-tel .nowrap {
+  display: inline-block;
+}
+.sec-contact-tel {
+  padding-left: 20px;
+  padding-right: 20px;
 }
