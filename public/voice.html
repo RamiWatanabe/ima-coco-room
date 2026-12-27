@@ -47,7 +47,7 @@
 <nav class="breadcrumb" aria-label="現在の場所"><a href="/">トップ</a><span aria-current="page">ご感想フォーム</span></nav>
 <p class="eyebrow">Voice</p>
 <h1>ご感想を<span class="phrase">お聞かせください</span></h1>
-<p class="page-hero-lead">先日はお越しいただき、ありがとうございました。初めて来られる方にサロンの雰囲気をお伝えするため、ご感想をお聞きしています。</p>
+<p class="page-hero-lead">先日はお越しいただき、ありがとうございました。</p>
 </div>
 
 </header>
@@ -56,82 +56,39 @@
 <div class="reserve">
 <div id="before">
 <form id="voice-form">
-<p>書きやすい質問だけで結構です。良かったことも、気になったことも、そのままお書きください。</p>
-<p class="reserve-status">ご病気や症状、お薬のことは、書かないようお願いいたします。</p>
-
 <div class="field">
-<label for="q-before">サロンに来る前に、気になっていたことや迷っていたことはありましたか？</label>
-<textarea id="q-before" name="before" maxlength="1000"></textarea>
+<label for="nickname">ニックネーム<span class="must">必須</span></label>
+<p class="help">ホームページに、このまま載ります。</p>
+<input id="nickname" name="nickname" type="text" maxlength="30" autocomplete="off" required>
 </div>
 
 <div class="field">
-<label for="q-stay">お部屋の雰囲気や、過ごした時間はいかがでしたか？</label>
-<textarea id="q-stay" name="stay" maxlength="1000"></textarea>
-</div>
-
-<div class="field">
-<label for="q-guide">説明や進め方で、分かりやすかったこと、分かりにくかったことはありますか？</label>
-<textarea id="q-guide" name="guide" maxlength="1000"></textarea>
-</div>
-
-<div class="field">
-<label for="q-advice">初めての方に、伝えておきたいことはありますか？</label>
-<textarea id="q-advice" name="advice" maxlength="1000"></textarea>
+<label for="review">ご感想<span class="must">必須</span></label>
+<p class="help">お部屋の雰囲気や過ごした時間など、ご自由にお書きください。ご病気や症状、お薬のことは、書かないようお願いいたします。</p>
+<textarea id="review" name="review" maxlength="1000" required></textarea>
 </div>
 
 <fieldset>
-<legend>ホームページに載せてもよいですか？<span class="must">必須</span></legend>
-<p class="help">載せる前に、文章とお名前の出し方をメールで見ていただきます。お返事をいただくまで載せません。</p>
+<legend>掲載の同意<span class="must">必須</span></legend>
+<p class="help">ニックネームとご感想を、imaここるーむのホームページに載せます。ほかの場所には使いません。載せたあとでも、<span class="phrase">imacoco.lovingpresence@gmail.com</span> にご連絡いただければ取り下げます。</p>
 <div class="choices">
-<label><input type="radio" id="publish-yes" name="publish" value="はい" required>載せてもよい</label>
-<label><input type="radio" id="publish-no" name="publish" value="いいえ" required>載せないでほしい</label>
+<label><input type="checkbox" id="consent" name="consent" value="同意する" required>掲載に同意する</label>
 </div>
 </fieldset>
-
-<fieldset id="display-field" hidden>
-<legend>お名前の出し方<span class="must">必須</span></legend>
-<div class="choices">
-<label><input type="radio" id="display-0" name="display" value="匿名">匿名</label>
-<label><input type="radio" id="display-1" name="display" value="イニシャル">イニシャル</label>
-<label><input type="radio" id="display-2" name="display" value="年代">年代</label>
-<label><input type="radio" id="display-3" name="display" value="イニシャルと年代">イニシャルと年代</label>
-</div>
-</fieldset>
-
-<div class="field" id="label-field" hidden>
-<label for="label">載せる表記</label>
-<p class="help" id="label-help"></p>
-<input id="label" name="label" type="text" maxlength="30" autocomplete="off" aria-describedby="label-help">
-</div>
-
-<div class="field">
-<label for="voice-name">お名前<span class="must" data-contact hidden>必須</span><span data-optional>（任意）</span></label>
-<p class="help">ホームページには出ません。</p>
-<input id="voice-name" name="name" type="text" maxlength="60" autocomplete="name">
-</div>
-
-<div class="field">
-<label for="voice-email">メールアドレス<span class="must" data-contact hidden>必須</span><span data-optional>（任意）</span></label>
-<p class="help">掲載前の確認にだけ使います。ホームページには出ません。</p>
-<input id="voice-email" name="email" type="email" maxlength="200" autocomplete="email">
-</div>
 
 <div class="website" aria-hidden="true">
 <label for="website">この欄は空のままにしてください</label>
 <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
 </div>
 
-<p class="notice">書くかどうかはご自由です。今後のご予約やセッションには影響しません。載せる場所は、imaここるーむのホームページだけです。載せたあとでも、ご連絡いただければ取り下げます。</p>
 <p id="voice-error" class="error" role="alert" hidden></p>
 <button id="voice-send" class="button" type="submit">この内容で送る</button>
-<p class="notice">フォームで送れないときは、<span class="phrase">imacoco.lovingpresence@gmail.com</span> までご連絡ください。</p>
 </form>
 </div>
 
 <div id="after" tabindex="-1" hidden>
 <h3>送りました。ありがとうございます。</h3>
-<p id="after-yes">載せる場合は、先に文章とお名前の出し方をメールでお送りします。お返事をいただくまで載せません。</p>
-<p id="after-no">いただいたご感想は、サロンの中だけで大切に読ませていただきます。ホームページには載せません。</p>
+<p>いただいたご感想は、大切に読ませていただきます。</p>
 </div>
 </div>
 </div>

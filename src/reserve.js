@@ -2,7 +2,7 @@
 // 届け先は、Cloudflareのシークレット SLACK_WEBHOOK_URL に入れる(コードには書かない)。
 // お客様の情報はどこにも保存せず、記録(ログ)にも残さない。
 const GENDERS = ["女性", "男性", "答えない"];
-export const EMAIL = /^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/;
+const EMAIL = /^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/;
 const MAX_BYTES = 20000;
 
 const reply = (status) => Response.json({ ok: status === 200 }, { status });
