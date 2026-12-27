@@ -241,14 +241,6 @@
   color: #6c6c6c;
 }
 
-/*下書きのあいだだけ使う、お母さんの言葉が入る場所の印*/
-.column-todo {
-  border: 2px dashed #b08a5a;
-  border-radius: 8px;
-  background: #fffaf2;
-  padding: 15px 20px;
-}
-
 @media screen and (max-width: 768px) {
   .column-list {
     padding-top: 30px;
