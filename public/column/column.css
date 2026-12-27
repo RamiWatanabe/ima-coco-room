@@ -171,6 +171,10 @@
   width: 20%;
 }
 
+.column-table .column-price {
+  white-space: nowrap;
+}
+
 .column-cta {
   background: #f6efe3;
   border-radius: 12px;
