@@ -1,0 +1,66 @@
+/* デザイントークン。色・文字・余白はここだけで決め、各ページでは var(--…) を使う */
+:root {
+  /* 色 */
+  --color-bg: #FCFBF8;
+  --color-bg-ivory: #F6F3EC;
+  --color-bg-green: #F1F4ED;
+  --color-primary: #687761;
+  --color-primary-dark: #465641;
+  --color-text: #343931;
+  --color-text-sub: #686D60;
+  --color-border: #D9D8CE;
+  --color-white: #FFFFFF;
+  --color-alert: #8A3E28; /* 入力の必須・エラーだけに使う(デザイン案の「必須」の色) */
+
+  /* フォント */
+  --font-heading: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", serif;
+  --font-body: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+  --font-en: "Cormorant Garamond", "Noto Serif JP", "Times New Roman", serif;
+
+  /* 文字サイズ(スマートフォン。PCは下で上書き) */
+  --text-h1: clamp(28px, 7.4vw, 34px);
+  --text-h2: 28px;
+  --text-h2-sub: 26px;
+  --text-h3: 20px;
+  --text-body: 16px;
+  --text-nav: 16px;
+  --text-button: 16px;
+  --text-eyebrow: 19px;
+  --text-label: 15px;
+  --text-input: 16px;
+  --text-note: 14px;
+  --leading-body: 1.9;
+  --leading-heading: 1.6;
+
+  /* 余白(8px単位) */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 48px;
+  --space-6: 64px;
+  --space-7: 96px;
+  --section-space: 56px;
+  --gutter: 24px;
+
+  /* 形 */
+  --content-max: 1120px;
+  --reading-max: 760px;
+  --radius: 2px;
+  --tap-min: 48px;
+  --header-height: 72px;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --text-h1: clamp(38px, 3.2vw, 46px);
+    --text-h2: 40px;
+    --text-h2-sub: 32px;
+    --text-h3: 22px;
+    --text-nav: 14px;
+    --text-button: 15px;
+    --section-space: 96px;
+    --gutter: 40px;
+    --header-height: 90px;
+  }
+}

@@ -1,0 +1,207 @@
+{
+  "about-main": {
+    "widths": [
+      640,
+      1000,
+      1600
+    ],
+    "width": 1600,
+    "height": 874
+  },
+  "concept": {
+    "widths": [
+      640,
+      1000,
+      1600
+    ],
+    "width": 1600,
+    "height": 1200
+  },
+  "contact": {
+    "widths": [
+      640,
+      1000,
+      1600
+    ],
+    "width": 1600,
+    "height": 1066
+  },
+  "course-body": {
+    "widths": [
+      640,
+      1000,
+      1100
+    ],
+    "width": 1100,
+    "height": 960
+  },
+  "course-facial": {
+    "widths": [
+      640,
+      1000,
+      1200
+    ],
+    "width": 1200,
+    "height": 882
+  },
+  "header": {
+    "widths": [
+      640,
+      1000,
+      1600
+    ],
+    "width": 1600,
+    "height": 1068
+  },
+  "main": {
+    "widths": [
+      640,
+      1000,
+      1600
+    ],
+    "width": 1600,
+    "height": 1066
+  },
+  "main2": {
+    "widths": [
+      640,
+      1000,
+      1600
+    ],
+    "width": 1600,
+    "height": 1200
+  },
+  "main3": {
+    "widths": [
+      640,
+      1000,
+      1600
+    ],
+    "width": 1600,
+    "height": 1408
+  },
+  "main4": {
+    "widths": [
+      640,
+      1000,
+      1600
+    ],
+    "width": 1600,
+    "height": 1068
+  },
+  "main5": {
+    "widths": [
+      640,
+      1000,
+      1600
+    ],
+    "width": 1600,
+    "height": 1066
+  },
+  "main6": {
+    "widths": [
+      640,
+      1000,
+      1600
+    ],
+    "width": 1600,
+    "height": 1064
+  },
+  "main7": {
+    "widths": [
+      640,
+      1000,
+      1600
+    ],
+    "width": 1600,
+    "height": 1066
+  },
+  "menu-main": {
+    "widths": [
+      640,
+      1000,
+      1600
+    ],
+    "width": 1600,
+    "height": 874
+  },
+  "nes-therapy-step1": {
+    "widths": [
+      640,
+      1000,
+      1600
+    ],
+    "width": 1600,
+    "height": 1718
+  },
+  "nes-therapy": {
+    "widths": [
+      640,
+      1000,
+      1600
+    ],
+    "width": 1600,
+    "height": 614
+  },
+  "profile-main": {
+    "widths": [
+      640,
+      1000,
+      1600
+    ],
+    "width": 1600,
+    "height": 874
+  },
+  "profile": {
+    "widths": [
+      640,
+      1000,
+      1600
+    ],
+    "width": 1600,
+    "height": 1241
+  },
+  "profile-2": {
+    "widths": [
+      640,
+      1000,
+      1370
+    ],
+    "width": 1370,
+    "height": 770
+  },
+  "salon": {
+    "widths": [
+      640,
+      1000,
+      1108
+    ],
+    "width": 1108,
+    "height": 1108
+  },
+  "service-color": {
+    "widths": [
+      640,
+      700
+    ],
+    "width": 700,
+    "height": 517
+  },
+  "service-nes": {
+    "widths": [
+      640,
+      700
+    ],
+    "width": 700,
+    "height": 525
+  },
+  "service-psychotherapy": {
+    "widths": [
+      640,
+      1000,
+      1600
+    ],
+    "width": 1600,
+    "height": 1200
+  }
+}

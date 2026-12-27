@@ -5,8 +5,6 @@
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
-    // トップページだけ src/index.js でPC用とスマホ用を振り分ける
-    "run_worker_first": ["/", "/index", "/index.html"],
     // .html の有無どちらのURLも転送せずに表示するため、対応は public/_redirects に書く
     "html_handling": "none"
   },
