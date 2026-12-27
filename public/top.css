@@ -1,0 +1,274 @@
+/* トップページの最初の画面と、申し込みフォーム(reserve.html)の見た目。PC用とスマホ用で共通 */
+.hero,
+.hero-nes,
+.reserve {
+  color: #333;
+  font-size: 14px;
+  font-weight: 200;
+  line-height: 2;
+}
+.hero *,
+.hero-nes *,
+.reserve * {
+  box-sizing: border-box;
+}
+
+/* 最初の画面 */
+.hero {
+  background-color: #F7F7F4;
+}
+.hero-photo {
+  display: block;
+  width: 100%;
+  height: 44vh;
+  height: 44svh;
+  min-height: 240px;
+  object-fit: cover;
+  object-position: 60% 60%;
+}
+.hero-text {
+  padding: 28px 25px 36px;
+}
+.hero-lead {
+  margin: 0;
+}
+.hero-title {
+  margin: 4px 0 14px;
+  color: #503F33;
+  font-size: 34px;
+  font-weight: 200;
+  line-height: 1.4;
+}
+.hero-title span {
+  display: inline-block;
+}
+.hero-note {
+  margin: 0 0 22px;
+}
+.hero .btn-reserve {
+  max-width: 264px;
+}
+
+/* 色、影、文字は、もとからある .btn-main と同じ */
+.btn-reserve {
+  display: block;
+  width: 100%;
+  padding: 8px 20px;
+  border: 0;
+  background-color: #503F33;
+  box-shadow: 0px 2px 5px 2px rgb(0 0 0 / 15%);
+  color: white;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 28px;
+  text-align: center;
+  cursor: pointer;
+}
+.btn-reserve:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.sec-contact-white .btn-reserve {
+  width: 264px;
+  margin: 0 auto 16px;
+}
+
+/* 最初の画面のすぐ下のNES紹介 */
+.hero-nes {
+  background-color: #fff;
+}
+.hero-nes img {
+  display: block;
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+}
+.hero-nes-text {
+  padding: 24px 25px 44px;
+}
+.hero-nes h2 {
+  margin: 0 0 10px;
+  color: #503F33;
+  font-family: "Hiragino Kaku Gothic ProN", "メイリオ", sans-serif;
+  font-size: 20px;
+  font-weight: 100;
+  line-height: 1.8;
+}
+.hero-nes p {
+  margin: 0 0 18px;
+}
+.hero-nes ul {
+  margin: 0 0 22px;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid #ddd6ce;
+}
+.hero-nes li {
+  display: flex;
+  justify-content: space-between;
+  padding: 9px 0;
+  border-bottom: 1px solid #ddd6ce;
+}
+.hero-nes .btn-reserve,
+.hero-nes .btn-sub {
+  width: 264px;
+  margin: 0 0 16px;
+  padding: 8px 20px;
+  line-height: 28px;
+}
+
+@media screen and (min-width: 769px) {
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(420px, 46%) 1fr;
+    align-items: center;
+  }
+  .hero-photo {
+    order: 2;
+    height: calc(100vh - 160px);
+    min-height: 460px;
+    max-height: 680px;
+  }
+  .hero-text {
+    padding: 40px 6vw;
+  }
+  .hero-title {
+    font-size: clamp(38px, 4vw, 54px);
+  }
+  .hero-nes {
+    display: grid;
+    grid-template-columns: 420px minmax(0, 460px);
+    gap: 60px;
+    justify-content: center;
+    align-items: center;
+    padding: 70px 40px;
+  }
+  .hero-nes img {
+    height: 340px;
+  }
+  .hero-nes-text {
+    padding: 0;
+  }
+}
+
+/* 申し込みフォーム */
+.reserve {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 36px 20px 70px;
+  font-size: 14px;
+}
+.reserve h3 {
+  margin: 0 0 12px;
+  font-size: 20px;
+  font-weight: 200;
+  line-height: 1.5;
+}
+.reserve p {
+  margin: 0 0 14px;
+}
+.reserve .notice {
+  margin: 0 0 30px;
+  padding: 16px 18px;
+  background-color: #F7F7F4;
+  font-size: 14px;
+}
+.reserve .notice strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 200;
+}
+.reserve fieldset,
+.reserve .field {
+  margin: 0 0 26px;
+  padding: 0;
+  border: 0;
+}
+.reserve legend,
+.reserve .field > label {
+  display: block;
+  margin-bottom: 6px;
+  padding: 0;
+  font-weight: 200;
+}
+.reserve .must {
+  margin-left: 8px;
+  color: #a3432f;
+  font-size: 13px;
+  font-weight: 200;
+}
+.reserve .help {
+  margin: 0 0 8px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.reserve input:not([type=radio]),
+.reserve select,
+.reserve textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid #a89b90;
+  border-radius: 0;
+  background-color: #fff;
+  color: #333;
+  font: inherit;
+  font-size: 16px;
+}
+.reserve textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+.reserve :focus-visible {
+  outline: 2px solid #503F33;
+  outline-offset: 2px;
+}
+.reserve .choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.reserve .choices label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 18px 0 12px;
+  border: 1px solid #a89b90;
+  background-color: #fff;
+  cursor: pointer;
+}
+.reserve .choices input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: #503F33;
+}
+.reserve .choices label:has(:checked) {
+  border-color: #503F33;
+  background-color: #efeae4;
+}
+.reserve .website {
+  position: absolute;
+  left: -9999px;
+}
+.reserve [hidden] {
+  display: none;
+}
+.reserve .error {
+  margin: 0 0 16px;
+  padding: 14px 16px;
+  border: 1px solid #a3432f;
+  background-color: #fff;
+  color: #8a3323;
+}
+.reserve .error a {
+  display: inline;
+  color: inherit;
+  text-decoration: underline;
+}
+.reserve .small {
+  font-size: 14px;
+  line-height: 1.8;
+}
