@@ -14,6 +14,8 @@ lead: 内容を確認のうえ、メールでお返事いたします。
 {{> page-hero}}
 <section class="section section--green">
 <div class="narrow">
-{{> reserve-form}}
+{{#if lineUrl}}<p>ご質問は、公式LINEのトークでもお受けしています。<span class="phrase">友だち追加のあと、メッセージをお送りください。</span></p>
+<div class="button-row">{{> line-button}}</div>
+{{/if}}{{> reserve-form}}
 </div>
 </section>
