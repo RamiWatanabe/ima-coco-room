@@ -6,6 +6,8 @@ import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://ima-coco-room.com";
+// 公式LINEの友だち追加URL。空にすると、LINEのボタンと案内はどのページにも出ない
+const LINE_URL = "https://lin.ee/7o1Uyik";
 const read = (path) => readFileSync(join(root, path), "utf8");
 const images = JSON.parse(read("site/images.json"));
 
@@ -101,6 +103,7 @@ for (const file of files) {
   }
   page.canonical = SITE + page.url;
   page.reserveUrl = page.url === "/" ? "#reservation" : "/reserve";
+  page.lineUrl = LINE_URL;
   page.jsonld = structuredData(page);
   if (page.layout === "article") page.ogType = "article";
 

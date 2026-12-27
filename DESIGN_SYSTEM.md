@@ -96,6 +96,7 @@ python3 scripts/images.py    # public/img/ に写真を足したときだけ
 | `reserve-form` | 予約フォーム | 設定に `form: yes` を書き、`{{> reserve-form}}`。1ページに1つ |
 | `medical-notice` | 医療に関する注意事項 | `{{> medical-notice}}`。セッションを紹介するページには必ず入れる |
 | `page-cta` | ページ末尾の予約の案内 | `{{> page-cta}}` |
+| `line-button` | 公式LINEへのボタン。リンク先は `scripts/build.mjs` の `LINE_URL` だけで決める | `{{#if lineUrl}}{{> line-button}}{{/if}}` |
 | `img` | 写真 | `{{img name="main3" alt="窓辺のクリスタル" sizes="100vw"}}` |
 
 ### HTMLで書くもの
