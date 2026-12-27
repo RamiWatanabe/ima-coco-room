@@ -11,3 +11,6 @@
 /profile /profile.html 200
 /reserve /reserve.html 200
 /sp /sp.html 200
+/column /column/index.html 200
+/column/ /column/index.html 200
+/column/timewaver-nes /column/timewaver-nes.html 200
