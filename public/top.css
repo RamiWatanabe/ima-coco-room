@@ -1,5 +1,4 @@
-/* トップページの最初の画面と、申し込みフォーム(reserve.html)の見た目。PC用とスマホ用で共通 */
-.hero,
+/* トップページのNES紹介と、申し込みフォーム(reserve.html)の見た目。PC用とスマホ用で共通 */
 .hero-nes,
 .reserve {
   color: #333;
@@ -7,46 +6,9 @@
   font-weight: 200;
   line-height: 2;
 }
-.hero *,
 .hero-nes *,
 .reserve * {
   box-sizing: border-box;
-}
-
-/* 最初の画面 */
-.hero {
-  background-color: #F7F7F4;
-}
-.hero-photo {
-  display: block;
-  width: 100%;
-  height: 44vh;
-  height: 44svh;
-  min-height: 240px;
-  object-fit: cover;
-  object-position: 60% 60%;
-}
-.hero-text {
-  padding: 28px 25px 36px;
-}
-.hero-lead {
-  margin: 0;
-}
-.hero-title {
-  margin: 4px 0 14px;
-  color: #503F33;
-  font-size: 34px;
-  font-weight: 200;
-  line-height: 1.4;
-}
-.hero-title span {
-  display: inline-block;
-}
-.hero-note {
-  margin: 0 0 22px;
-}
-.hero .btn-reserve {
-  max-width: 264px;
 }
 
 /* 色、影、文字は、もとからある .btn-main と同じ */
@@ -114,23 +76,6 @@
 }
 
 @media screen and (min-width: 769px) {
-  .hero {
-    display: grid;
-    grid-template-columns: minmax(420px, 46%) 1fr;
-    align-items: center;
-  }
-  .hero-photo {
-    order: 2;
-    height: calc(100vh - 160px);
-    min-height: 460px;
-    max-height: 680px;
-  }
-  .hero-text {
-    padding: 40px 6vw;
-  }
-  .hero-title {
-    font-size: clamp(38px, 4vw, 54px);
-  }
   .hero-nes {
     display: grid;
     grid-template-columns: 420px minmax(0, 460px);
