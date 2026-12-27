@@ -117,6 +117,12 @@ python3 scripts/images.py    # public/img/ に写真を足したときだけ
 <div class="price-row"><dt>初回<small>90分・レメディ3本付き</small></dt><dd>¥22,500</dd></div>
 </dl>
 
+<!-- メニューの1項目(メニューページ)。写真は1項目に1枚 -->
+<section class="menu-item">
+<div class="menu-photo">写真</div>
+<div class="menu-copy"><p class="eyebrow">Gem Therapy</p><h2>Gemセラピー</h2><div class="menu-prices">料金と説明</div>詳しく見るボタン</div>
+</section>
+
 <!-- よくあるご質問 -->
 <div class="faq"><h3>よくあるご質問</h3><details><summary>質問</summary><p>答え</p></details></div>
 
@@ -167,7 +173,7 @@ ctaLabel: メニュー・料金を見る
 | 幅 | 見え方 |
 |---|---|
 | 〜719px | 1列、ハンバーガーメニュー、固定予約ボタン |
-| 720〜1023px | カードは3列、ほかは1列。ハンバーガーメニュー、固定予約ボタン |
+| 720〜1023px | カードは3列、メニューの項目は写真と文章の2列、ほかは1列。ハンバーガーメニュー、固定予約ボタン |
 | 1024px〜 | PC用の横並び。固定予約ボタンは出さない |
 
 - URLは全端末で同じ。スマホ専用のページは作らない
