@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ima-coco-room.com/sitemap.xml
