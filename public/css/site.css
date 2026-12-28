@@ -298,6 +298,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .page-hero-lead { margin-top: var(--space-2); }
 .page-hero > img { width: 100%; height: clamp(220px, 52vw, 400px); object-fit: cover; }
 
+.hero-reserve { display: none; }
+
 /* ---- 読む文章 ---- */
 .prose > * + * { margin-top: var(--space-2); }
 .prose > h2 { margin-top: var(--space-6); padding-bottom: var(--space-1); border-bottom: 1px solid var(--color-border); font-size: var(--text-h2-sub); }
@@ -428,10 +430,14 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .split--journal { grid-template-columns: 1fr 1.35fr; gap: 7%; }
   .reservation { grid-template-columns: 1fr 1.1fr; gap: 9%; align-items: start; }
   .page-hero.has-photo { display: grid; grid-template-columns: 48% 52%; min-height: 380px; }
+  .hero-reserve { display: inline-flex; }
+  .page-hero .button-row { gap: var(--space-3); }
   .page-hero-copy { padding-block: var(--space-4) var(--space-6); }
   .page-hero.has-photo .page-hero-copy { padding: var(--space-4) var(--space-3) var(--space-5) max(var(--gutter), 5.5vw); }
   .page-hero.has-photo .breadcrumb { margin-bottom: var(--space-6); }
   .page-hero > img { height: 100%; min-height: 380px; max-height: 480px; }
+  /* 料金などを載せるページは、写真の高さを文字の側に合わせる */
+  .page-hero.has-facts > img { height: 0; min-height: 100%; max-height: none; }
   .menu-item { gap: var(--space-5); padding: var(--space-4); }
   .column-table { display: table; width: 100%; }
   .site-footer { padding-bottom: var(--space-4); }
