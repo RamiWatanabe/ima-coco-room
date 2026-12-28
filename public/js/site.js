@@ -29,6 +29,22 @@
     }).observe(form);
   }
 
+  // 読みもの一覧: カテゴリで記事を絞り込む(JavaScriptが動かないときは、すべての記事が出たままになる)
+  var filter = document.querySelector(".category-filter");
+  if (filter) {
+    filter.hidden = false;
+    filter.addEventListener("click", function (event) {
+      var button = event.target.closest("[data-filter]");
+      if (!button) return;
+      filter.querySelectorAll("[data-filter]").forEach(function (item) {
+        item.setAttribute("aria-pressed", String(item === button));
+      });
+      document.querySelectorAll(".article-card[data-category]").forEach(function (card) {
+        card.hidden = Boolean(button.dataset.filter) && card.dataset.category !== button.dataset.filter;
+      });
+    });
+  }
+
   var slider = document.querySelector("[data-slider]");
   if (!slider) return;
   var slides = Array.prototype.slice.call(slider.querySelectorAll("img"));
