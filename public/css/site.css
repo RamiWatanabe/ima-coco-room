@@ -384,6 +384,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .footer-nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--text-nav); text-decoration: none; }
 .footer-nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
 .site-footer .footer-policy h2 { font-family: var(--font-body); font-size: var(--text-note); }
+.footer-policy + .footer-policy { margin-top: var(--space-3); }
 .footer-policy p, .footer-note, .copyright { color: var(--color-text-sub); font-size: 13px; line-height: 1.8; }
 .footer-note, .copyright { margin-top: var(--space-2); text-align: center; }
 
