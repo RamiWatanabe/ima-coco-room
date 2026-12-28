@@ -9,7 +9,7 @@
 {{/if}}{{#if time}}<dt>所要時間</dt><dd>{{time}}</dd>
 {{/if}}{{#if price}}<dt>場所</dt><dd>表参道駅 A4出口から<span class="phrase">徒歩6分</span></dd>
 </dl>
-<div class="button-row"><a class="button hero-reserve" href="/reserve">予約・相談する</a><a class="text-link" href="{{priceUrl}}">{{priceLabel}}</a></div>
+<div class="button-row"><a class="button hero-reserve" href="{{reserveUrl}}">{{heroReserveLabel}}</a><a class="text-link" href="{{priceUrl}}">{{priceLabel}}</a></div>
 {{/if}}</div>
 {{#if photo}}{{img name="{{photo}}" alt="{{photoAlt}}" sizes="(min-width: 1024px) 52vw, 100vw" eager="1"}}{{/if}}
 </header>

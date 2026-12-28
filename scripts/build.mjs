@@ -8,6 +8,8 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://ima-coco-room.com";
 // 公式LINEの友だち追加URL。空にすると、LINEのボタンと案内はどのページにも出ない
 const LINE_URL = "https://lin.ee/7o1Uyik";
+// GA4の測定ID(G-…)。空のあいだは、計測のしくみ(js/analytics.js)をどのページにも入れない
+const GA_ID = process.env.GA_ID ?? "";
 const read = (path) => readFileSync(join(root, path), "utf8");
 const images = JSON.parse(read("site/images.json"));
 
@@ -127,8 +129,12 @@ for (const file of files) {
     if (!page[key]) throw new Error(`${file} に ${key} がありません`);
   }
   page.canonical = SITE + page.url;
-  page.reserveUrl = page.url === "/" ? "#reservation" : "/reserve";
+  // menu: を書いたページからは、予約フォームでそのメニューが選ばれた状態にする(選択肢は partials/reserve-form.html の data-menu)
+  page.reserveUrl = page.url === "/" ? "#reservation" : `/reserve${page.menu ? `?menu=${page.menu}` : ""}`;
+  page.heroReserveLabel = page.reserveLabel || "予約・相談する";
   page.lineUrl = LINE_URL;
+  // 個別に送る感想フォーム(noindex)では計測しない
+  page.gaId = page.noindex ? "" : GA_ID;
   // 共有されたときの画像。記事ごとに変えるときは、先頭の設定に ogImage: /img/… を書く
   page.ogImageUrl = SITE + (page.ogImage || "/img/ogp.jpg");
   page.jsonld = structuredData(page);

@@ -40,6 +40,8 @@ export function buildMessage(data) {
     `メール: ${email}`,
     `性別: ${data.gender}`,
     "",
+    `ご希望のメニュー: ${line(data.menu, 40) || "未選択"}`,
+    "",
     "ご希望の日時・伝えておきたいこと:",
     message || "記入なし",
     "",

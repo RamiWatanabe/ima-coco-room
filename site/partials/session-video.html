@@ -1,0 +1,9 @@
+<section class="section section--ivory" id="movie">
+<div class="narrow">
+{{#if video}}<h2>{{videoHeading}}</h2>
+<video class="session-video" controls playsinline preload="none" poster="{{videoPoster}}" aria-label="{{videoHeading}}"><source src="{{video}}" type="video/mp4"></video>
+<p class="notice">再生ボタンを押すと、音が出ます。</p>
+{{else}}<h2>{{photoHeading}}</h2>
+{{img name="{{photoName}}" alt="{{photoText}}" class="session-video" sizes="(min-width: 840px) 760px, 100vw"}}
+{{/if}}</div>
+</section>

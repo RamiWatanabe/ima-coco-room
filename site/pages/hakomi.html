@@ -10,17 +10,32 @@ eyebrow: Hakomi
 heading: ハコミセラピー
 photo: service-psychotherapy
 photoAlt: 青いモザイクの上に置かれたクリスタルの花
-price: 10,000円
-time: 60分
+price: 60分 10,000円
+reserveLabel: ハコミを予約する
+ctaButton: ハコミを予約する
 priceUrl: #price
 priceLabel: 料金を詳しく見る
+menu: hakomi
 ctaUrl: /menu
 ctaLabel: ほかのメニューを見る
-related: self-exploration, therapy-and-counseling, when-self-reflection-is-hard
-relatedTone: section--ivory
+related: self-exploration, therapy-and-counseling, when-self-reflection-is-hard, how-to-choose-therapist
 ---
 {{> page-hero}}
-<section class="section">
+<section class="section" id="beginner">
+<div class="narrow prose">
+<h2><span class="phrase">自分自身について、</span><span class="phrase">ゆっくり考えたい方へ</span></h2>
+<p>日々の人間関係や仕事、これからの生き方について考えるなかで、自分が何を感じ、何を大切にしているのかに目を向けたくなることがあります。</p>
+<p>ハコミセラピーでは、対話だけでなく、そのときの身体の感覚や心の動きにも目を向けます。</p>
+<p>無理に答えを出そうとするのではなく、今のご自身について、ゆっくり気づいていく時間を大切にします。</p>
+<h3>初めてハコミセラピーを受ける方へ</h3>
+<p>何について話せばよいのか分からなくても、構いません。ご自身の関心や、その日に感じていることを、話せる範囲でお聞かせください。</p>
+<dl class="price-list">
+<div class="price-row"><dt>ハコミサイコセラピー<small>60分</small></dt><dd>¥10,000</dd></div>
+</dl>
+<div class="button-row"><a class="button" href="{{reserveUrl}}">ハコミを予約する</a><a class="button button--outline" href="#flow">60分の流れを見る</a></div>
+</div>
+</section>
+<section class="section section--ivory">
 <div class="narrow prose">
 <h2>ハコミセラピーとは</h2>
 <p>ハコミセラピー（ハコミサイコセラピー）は、話しながら、そのとき体や心に起きていることに静かに気づいていく心理療法です。考えを整理するだけでなく、「胸のあたりが重い」「肩に力が入っている」といった感覚にも目を向けます。</p>
@@ -33,7 +48,7 @@ relatedTone: section--ivory
 <p>その人自身のペースを尊重しながら、自分について考える時間を過ごします。</p>
 </div>
 </section>
-<section class="section section--ivory">
+<section class="section">
 <div class="narrow prose">
 <h2>大切にしていること</h2>
 <h3>マインドフルネス</h3>
@@ -45,7 +60,7 @@ relatedTone: section--ivory
 <blockquote><p>有機体である私たちは、一瞬一瞬、変化していきます。それはまるで、流れる水のよう。形を変える水、それでもあなたはあなた。ときに、激しい飛沫となっても、小さな雫の形になっても、あなたに違いはない。そのことを、わたしはわかっています。</p></blockquote>
 </div>
 </section>
-<section class="section">
+<section class="section section--ivory" id="difference">
 <div class="narrow prose">
 <h2><span class="phrase">カウンセリングとの</span><span class="phrase">違い</span></h2>
 <p>どちらも、お話をすることから始まります。ハコミセラピーには、途中で少し静かになり、感覚に目を向ける時間があります。</p>
@@ -58,12 +73,12 @@ relatedTone: section--ivory
 </table>
 <p>話を整理したいときはカウンセリング、言葉にしにくい引っかかりがあるときはハコミセラピー、と考えると選びやすくなります。迷うときは、決めずにご相談ください。</p>
 <h3>カウンセリングと迷われている方へ</h3>
-<p>話をしながら気持ちや考えを整理したい方には、<a href="/menu#counseling">心理カウンセリング</a>という選択肢もあります。</p>
+<p>話をしながら気持ちや考えを整理したい方には、<a href="/counseling">心理カウンセリング</a>という選択肢もあります。</p>
 <p>身体の感覚や、その場で感じていることにも目を向けたい方には、ハコミセラピーというアプローチをご用意しています。</p>
 <p>どのセッションが自分に合うか分からない場合は、事前にお問い合わせください。</p>
 </div>
 </section>
-<section class="section section--ivory" id="flow">
+<section class="section" id="flow">
 <div class="narrow prose">
 <h2>60分の流れ</h2>
 <ol class="steps">
@@ -74,7 +89,7 @@ relatedTone: section--ivory
 <p>これは大まかな流れです。その日のご様子に合わせて進めます。</p>
 </div>
 </section>
-<section class="section" id="price">
+<section class="section section--ivory" id="price">
 <div class="narrow prose">
 <h2><span class="phrase">ハコミサイコ</span><span class="phrase">セラピーの料金</span></h2>
 <dl class="price-list">
@@ -84,11 +99,11 @@ relatedTone: section--ivory
 </dl>
 <p>タッチセラピーは、からだにやさしく触れ、そのときの感覚に静かに目を向けていくセラピーです。</p>
 <p>お支払いは、現金またはお振込です。女性セラピストが一人でお迎えしているため、男性の初めてのご予約は、知人からのご紹介がある方に限らせていただいています。</p>
-<div class="button-row"><a class="button" href="/reserve">予約・相談する</a>{{#if lineUrl}}{{> line-button}}{{/if}}</div>
+<div class="button-row"><a class="button" href="{{reserveUrl}}">ハコミを予約する</a>{{#if lineUrl}}{{> line-button}}{{/if}}</div>
 {{> medical-notice}}
 </div>
 </section>
-<section class="section section--ivory" id="therapist">
+<section class="section" id="therapist">
 <div class="container split">
 <div class="split-photo">{{img name="profile-2" alt="セラピスト 橋本ゆみ" sizes="(min-width: 1024px) 820px, 180vw" class="portrait"}}</div>
 <div class="split-copy">
@@ -104,10 +119,12 @@ relatedTone: section--ivory
 </div>
 </div>
 </section>
-<section class="section">
+<section class="section section--ivory">
 <div class="container">
 <div class="section-heading"><p class="eyebrow">FAQ</p><h2>よくあるご質問</h2></div>
 <div class="faq" id="faq">
+<details><summary>ハコミセラピーが初めてでも受けられますか？</summary><p>はい。何について話せばよいか分からなくても構いません。その日に感じていることを、話せる範囲でお聞かせください。</p></details>
+<details><summary>心理カウンセリングと、どちらを選べばよいですか？</summary><p>話をしながら気持ちや考えを整理したい方には<a href="/counseling">心理カウンセリング</a>、身体の感覚にも目を向けたい方にはハコミセラピーをご案内しています。迷うときは、フォームで「メニューを相談して決めたい」をお選びください。</p></details>
 <details><summary>うまく話せなくても受けられますか？</summary><p>はい。特別な準備は必要ありません。言葉にならない感じがあることも、ハコミセラピーでは手がかりになります。</p></details>
 <details><summary>催眠とは違うのですか？</summary><p>違います。ハコミセラピーは、ご自身で感覚を観察しながら進めます。誘導催眠に関心のある方は、<a href="/hypnotherapy">ヒプノセラピーのページ</a>をご覧ください。</p></details>
 <details><summary>過去のことを話す必要はありますか？</summary><p>話の中心は、今ここで感じていることです。過去のことは、話したくなったときにお話しください。</p></details>
