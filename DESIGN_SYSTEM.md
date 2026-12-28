@@ -9,8 +9,8 @@ HPのすべてのページは、このルールと共通コンポーネントで
 
 - 大切にする印象: 上質さ、清潔感、透明感、自然な温かさ、静けさ、安心感、開放感、知的な印象
 - スピリチュアルな要素を強調しない
-- キャッチコピー: 「自分を変えることより、自分に還ること。」
-- サブコピー: 「忙しい日常から少し離れて、心と身体に耳を傾ける、私だけの時間。」
+- キャッチコピー: 「忙しい日常から離れ、自分に還るひととき。」
+- サブコピー: 「東京・表参道のプライベートサロン。音、対話、光を通して、ご自身に目を向ける時間をお過ごしいただけます。」
 
 ## 2. ファイルの場所
 
@@ -20,6 +20,7 @@ HPのすべてのページは、このルールと共通コンポーネントで
 | `public/css/site.css` | 共通コンポーネントの見た目 |
 | `public/js/site.js` | メニュー、写真スライダー、固定予約ボタンの動き |
 | `public/reserve-form.js`、`src/reserve.js` | 予約フォームの動きとSlackへの送信 |
+| `public/js/analytics.js` | GA4での計測。`scripts/build.mjs` の `GA_ID` が空のあいだは読み込まれない。氏名、メールアドレス、相談内容は送らない |
 | `public/voice-form.js`、`src/voice.js` | 感想フォーム(`/voice`)の動きとSlackへの送信。URLを個別に送るページなので、HPからリンクせず、`noindex: yes` を外さず、サイトマップにも載せない |
 | `site/pages/` | 各ページの本文。**ページを直すときはここを直す** |
 | `site/partials/`、`site/layouts/` | 共通パーツと、ページの枠 |
@@ -91,7 +92,8 @@ python3 scripts/images.py    # public/img/ に写真を足したときだけ
 | 名前 | 用途 | 書き方 |
 |---|---|---|
 | `page-hero` | 下層ページの見出しとパンくずリスト | ページ先頭の設定から自動で作る。サービスページは `price`、`time`、`priceUrl`、`priceLabel` も書くと、料金、所要時間、場所、予約ボタンが出る。所要時間が未確認なら `time` を書かない |
-| `service-card` | サービス紹介カード | `{{> service-card name="" en="" img="" alt="" text="" price="" href=""}}` を `.service-grid` の中に。2つ並べるときは `.service-grid service-grid--two` |
+| `service-card` | サービス紹介カード | `{{> service-card name="" en="" img="" alt="" text="" price="" href=""}}` を `.service-grid` の中に。2つ並べるときは `.service-grid service-grid--two`。`label`、`moreLabel`、`cardReserve`、`cardReserveLabel` も書くと、短い言葉と予約ボタンが付く(トップの「初めての方へ」だけで使う) |
+| `session-video` | 演奏などの動画。設定に `video: /video/名前.mp4` と `videoPoster: 画像` を書くと動画が出る。書かないあいだは写真が出る。自動では再生しない。動画は1つ25MBまで | `{{> session-video photoName="" photoText="" photoHeading="" videoHeading=""}}` |
 | `related-articles` | 記事やサービスページの末尾の「あわせて読みたい」 | 設定に `related: 記事名, 記事名`(2〜3本)を書き、`{{> related-articles}}`。前のセクションと背景が重なるときは `relatedTone: section--ivory` も書く |
 | `article-card` | 記事カード | `{{> article-card level="h2" href="" img="" alt="" tag="" heading="" text=""}}` を `.article-list` の中に |
 | `reserve-form` | 予約フォーム | 設定に `form: yes` を書き、`{{> reserve-form}}`。1ページに1つ |
@@ -172,6 +174,8 @@ ctaLabel: メニュー・料金を見る
 1. `public/_redirects`(`/example /example.html 200`)
 2. `public/sitemap.xml`
 3. 記事なら `site/pages/column/index.html` の一覧(トップページにも出すなら `site/pages/index.html`)
+
+サービスページには、設定に `menu:` を書く(値は `site/partials/reserve-form.html` の `data-menu`)。そのページの予約ボタンから予約フォームを開くと、メニューが選ばれた状態になる。本文の予約ボタンは `href="{{reserveUrl}}"` と書く。`reserveLabel:` を書くと、最初の画面と固定予約ボタンの文字が変わる。
 
 ## 8. レスポンシブ対応
 
