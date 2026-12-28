@@ -4,6 +4,15 @@
 const GENDERS = ["女性", "男性", "答えない"];
 const EMAIL = /^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/;
 const MAX_BYTES = 20000;
+// Google広告から来た方のしるし(public/js/site.js が入れる)と、Slackに出す名前
+const ADS = new Map([
+  ["crystal", "クリスタルボウル音浴"],
+  ["crystal-session", "クリスタルボウル＋個人セッション"],
+  ["hakomi", "ハコミセラピー"],
+  ["counseling", "心理カウンセリング"],
+  ["hypno", "ヒプノセラピー"],
+  ["bws", "BWSセラピー"],
+]);
 
 const reply = (status) => Response.json({ ok: status === 200 }, { status });
 
@@ -38,6 +47,7 @@ export function buildMessage(data) {
     "",
     `知ったきっかけ: ${line(data.source, 30) || "未回答"}`,
   ];
+  if (data.ad) lines.push(`広告: Google広告から（${ADS.get(data.ad) ?? "種類は不明"}）`);
   if (data.gender === "男性") {
     const note = "記入なし（初めての方なら、ご紹介者の確認が必要です）";
     lines.splice(6, 0, `ご紹介者: ${introducer || note}`);
