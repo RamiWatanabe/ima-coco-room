@@ -47,6 +47,8 @@
   --content-max: 1120px;
   --reading-max: 760px;
   --radius: 2px;
+  --radius-card: 4px;
+  --shadow-card: 0 2px 10px rgb(52 57 49 / 0.08); /* 押せるカード(メニューの項目)だけに使う */
   --tap-min: 48px;
   --header-height: 72px;
 }

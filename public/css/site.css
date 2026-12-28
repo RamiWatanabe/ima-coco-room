@@ -312,14 +312,22 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .section > .narrow > .notice { margin-top: var(--space-3); }
 
 /* ---- メニュー・料金一覧 ---- */
-.menu-item { display: grid; gap: var(--space-3); padding-block: var(--space-5); border-bottom: 1px solid var(--color-border); }
-.menu-item:first-child { border-top: 1px solid var(--color-border); }
-.menu-item h2 { font-size: var(--text-h2-sub); }
-.menu-photo img { width: 100%; aspect-ratio: 1.5; object-fit: cover; }
+/* 1項目が1枚のカード。ボタンのリンクをカード全体に広げ、どこを押しても開くようにする */
+.menu-item { position: relative; display: grid; overflow: hidden; border: 1px solid var(--color-border); border-radius: var(--radius-card); background: var(--color-white); box-shadow: var(--shadow-card); }
+.menu-item + .menu-item, .menu-item + .notice { margin-top: var(--space-3); }
+.menu-item:hover, .menu-item:focus-within { border-color: var(--color-primary); }
+.menu-item h2 { font-size: var(--text-h3); }
+.menu-item .button { width: 100%; margin-top: var(--space-2); }
+.menu-item .button::after { content: ""; position: absolute; inset: 0; }
+.menu-item:hover .button { border-color: var(--color-primary-dark); background: var(--color-primary-dark); color: var(--color-white); }
+.menu-photo img { display: block; width: 100%; aspect-ratio: 2; object-fit: cover; }
 .menu-photo .portrait { object-position: center 10%; }
-.menu-item .button, .menu-prices { margin-top: var(--space-2); }
-.menu-prices > p { padding-block: var(--space-2) var(--space-3); color: var(--color-text-sub); }
-.menu-prices .price-list + p { border: 0; }
+.menu-copy { padding: var(--space-3) var(--space-2) var(--space-2); }
+.menu-prices { margin-top: var(--space-2); }
+.menu-prices > p { padding-block: var(--space-1) var(--space-2); color: var(--color-text-sub); }
+/* 料金とその説明をひとまとまりに見せ、線は別のコースとの間だけに引く */
+.menu-prices .price-list:has(+ p) > .price-row:only-child { padding-bottom: 0; border-bottom: 0; }
+.menu-prices > :last-child > .price-row:last-child { border-bottom: 0; }
 
 /* ---- 写真を2枚並べる ---- */
 .photo-pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); }
@@ -366,21 +374,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .footer-policy p, .footer-note, .copyright { color: var(--color-text-sub); font-size: 13px; line-height: 1.8; }
 .footer-note, .copyright { margin-top: var(--space-2); text-align: center; }
 
-/* ---- スマホ(〜719px)。メニューの項目は1つずつカードにする ---- */
-@media (max-width: 719px) {
-  .menu-item, .menu-item:first-child { gap: 0; padding: 0; border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-white); overflow: hidden; }
-  .menu-item + .menu-item { margin-top: var(--space-3); }
-  .menu-photo img { display: block; aspect-ratio: 2; }
-  .menu-copy { padding: var(--space-3) var(--space-2) var(--space-2); }
-  .menu-item h2 { font-size: var(--text-h3); }
-  .menu-item + .notice { margin-top: var(--space-3); }
-  .menu-item .button { width: 100%; }
-  /* 料金とその説明をひとまとまりに見せ、線は別のコースとの間だけに引く */
-  .menu-prices .price-list:has(+ p) > .price-row:only-child { padding-bottom: 0; border-bottom: 0; }
-  .menu-prices > :last-child > .price-row:last-child { border-bottom: 0; }
-  .menu-prices > p { padding-block: var(--space-1) var(--space-2); }
-}
-
 /* ---- タブレット(720px〜) ---- */
 @media (min-width: 720px) {
   .service-grid { grid-template-columns: repeat(3, 1fr); }
@@ -390,7 +383,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .flow > li:nth-child(odd) { border-right: 1px solid var(--color-border); }
   .article-card { grid-template-columns: 240px 1fr; gap: var(--space-3); }
   .article-card img { aspect-ratio: 1.3; }
-  .menu-item { grid-template-columns: 1fr 1.6fr; gap: var(--space-4); align-items: start; }
+  .menu-item { grid-template-columns: 1fr 1.6fr; gap: var(--space-4); align-items: start; padding: var(--space-3); }
+  .menu-item h2 { font-size: var(--text-h2-sub); }
+  .menu-item .button { width: auto; }
+  .menu-photo img { aspect-ratio: 1.5; }
+  .menu-copy { padding: 0; }
   .reserve { padding: var(--space-4); }
   .steps > li { position: relative; padding-left: 88px; }
   .steps > li::before { position: absolute; left: 0; top: var(--space-4); }
@@ -435,7 +432,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .page-hero.has-photo .page-hero-copy { padding: var(--space-4) var(--space-3) var(--space-5) max(var(--gutter), 5.5vw); }
   .page-hero.has-photo .breadcrumb { margin-bottom: var(--space-6); }
   .page-hero > img { height: 100%; min-height: 380px; max-height: 480px; }
-  .menu-item { gap: var(--space-6); }
+  .menu-item { gap: var(--space-5); padding: var(--space-4); }
   .column-table { display: table; width: 100%; }
   .site-footer { padding-bottom: var(--space-4); }
   .footer-policy { max-width: 870px; margin-inline: auto; }

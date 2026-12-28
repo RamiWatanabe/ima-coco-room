@@ -79,7 +79,7 @@ python3 scripts/images.py    # public/img/ に写真を足したときだけ
 - セクションの上下: `--section-space`(スマホ56px、PC96px)
 - 左右: `--gutter`(スマホ24px、PC40px)
 - 最大幅: `.container` 1120px、読む文章は `.narrow` 760px
-- 角丸は `--radius`(2px)。影、グラデーション、動きは増やさない(スライダーの文字の下だけ例外)
+- 角丸は `--radius`(2px)。押せるカード(メニューの項目)だけ `--radius-card`(4px)と、うすい影 `--shadow-card` を使う。ほかに影、グラデーション、動きは増やさない(スライダーの文字の下だけ例外)
 
 ## 6. コンポーネント一覧と使い方
 
@@ -118,10 +118,12 @@ python3 scripts/images.py    # public/img/ に写真を足したときだけ
 <div class="price-row"><dt>初回<small>90分・レメディ3本付き</small></dt><dd>¥22,500</dd></div>
 </dl>
 
-<!-- メニューの1項目(メニューページ)。写真は1項目に1枚。スマホでは1項目が1枚のカードになる -->
+<!-- メニューの1項目(メニューページ)。1項目が1枚のカードで、写真も1枚。
+     ボタンは必ず1つ入れる。カードのどこを押しても、そのリンク先が開く。詳細ページがない項目は「予約・相談する」(/reserve)にする。
+     背景は section--ivory に置く -->
 <section class="menu-item">
 <div class="menu-photo">写真</div>
-<div class="menu-copy"><p class="eyebrow">Gem Therapy</p><h2>Gemセラピー</h2><div class="menu-prices">料金と説明</div>詳しく見るボタン</div>
+<div class="menu-copy"><p class="eyebrow">Gem Therapy</p><h2>Gemセラピー</h2><div class="menu-prices">料金と説明</div><a class="button button--outline" href="/gem" aria-label="Gemセラピーを詳しく見る">詳しく見る</a></div>
 </section>
 
 <!-- よくあるご質問 -->
@@ -173,7 +175,7 @@ ctaLabel: メニュー・料金を見る
 
 | 幅 | 見え方 |
 |---|---|
-| 〜719px | 1列(メニューの項目はカード)、ハンバーガーメニュー、固定予約ボタン |
+| 〜719px | 1列、ハンバーガーメニュー、固定予約ボタン |
 | 720〜1023px | カードは3列、メニューの項目は写真と文章の2列、ほかは1列。ハンバーガーメニュー、固定予約ボタン |
 | 1024px〜 | PC用の横並び。固定予約ボタンは出さない |
 
