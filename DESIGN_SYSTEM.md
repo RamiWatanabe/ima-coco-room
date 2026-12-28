@@ -120,6 +120,7 @@ python3 scripts/images.py    # public/img/ に写真を足したときだけ
 
 <!-- メニューの1項目(メニューページ)。1項目が1枚のカードで、写真も1枚。
      ボタンは必ず1つ入れる。カードのどこを押しても、そのリンク先が開く。詳細ページがない項目は「予約・相談する」(/reserve)にする。
+     カードの中に別のページへのリンクを置くときは text-link を使う(そのリンクだけは、押すと自分のリンク先が開く)。
      背景は section--ivory に置く -->
 <section class="menu-item">
 <div class="menu-photo">写真</div>
