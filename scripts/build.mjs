@@ -80,7 +80,7 @@ function structuredData(page) {
       "@type": "Article",
       headline: page.heading.replace(/<[^>]*>/g, ""),
       description: page.description,
-      image: `${SITE}/img/ogp.jpg`,
+      image: page.ogImageUrl,
       mainEntityOfPage: SITE + page.url,
       author: { "@type": "Organization", name: "imaここるーむ", url: `${SITE}/` },
     });
@@ -104,6 +104,8 @@ for (const file of files) {
   page.canonical = SITE + page.url;
   page.reserveUrl = page.url === "/" ? "#reservation" : "/reserve";
   page.lineUrl = LINE_URL;
+  // 共有されたときの画像。記事ごとに変えるときは、先頭の設定に ogImage: /img/… を書く
+  page.ogImageUrl = SITE + (page.ogImage || "/img/ogp.jpg");
   page.jsonld = structuredData(page);
   if (page.layout === "article") page.ogType = "article";
 
