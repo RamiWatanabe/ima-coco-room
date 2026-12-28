@@ -321,6 +321,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .menu-item h2 { font-size: var(--text-h3); }
 .menu-item .button { width: 100%; margin-top: var(--space-2); }
 .menu-item .button::after { content: ""; position: absolute; inset: 0; }
+/* カードの中に別のリンクを置くときは、広げたボタンより手前に出して押せるようにする */
+.menu-item .text-link { position: relative; z-index: 1; }
 .menu-item:hover .button { border-color: var(--color-primary-dark); background: var(--color-primary-dark); color: var(--color-white); }
 .menu-photo img { display: block; width: 100%; aspect-ratio: 2; object-fit: cover; }
 .menu-photo .portrait { object-position: center 10%; }

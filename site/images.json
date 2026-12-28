@@ -143,6 +143,14 @@
     "width": 1600,
     "height": 614
   },
+  "pet": {
+    "widths": [
+      640,
+      899
+    ],
+    "width": 899,
+    "height": 599
+  },
   "profile-main": {
     "widths": [
       640,
