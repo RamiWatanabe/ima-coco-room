@@ -158,13 +158,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
 /* ---- トップページの最初の画面と写真スライダー ---- */
 .hero { display: flex; flex-direction: column; border-bottom: 1px solid var(--color-border); }
 .hero-copy { order: 2; padding: var(--space-5) var(--gutter); background: var(--color-bg-ivory); text-align: center; }
-.hero-place { display: flex; align-items: center; justify-content: center; gap: var(--space-2); margin-bottom: var(--space-2); color: var(--color-primary-dark); font-size: var(--text-note); font-weight: 500; letter-spacing: 0.1em; }
-.hero-place::before { content: ""; order: 1; width: 24px; height: 1px; background: currentColor; }
-.hero-place span:last-child { order: 2; }
 .hero h1 span { display: block; white-space: nowrap; }
 .hero-lead { margin-block: var(--space-2) var(--space-3); color: var(--color-text-sub); }
 .hero-actions { display: flex; flex-direction: column; align-items: center; gap: var(--space-1); }
-.hero-actions .button { min-width: 200px; }
+.hero-actions .button { min-width: 304px; }
+.hero-facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 var(--space-3); margin-top: var(--space-3); padding: 0; color: var(--color-primary-dark); font-size: var(--text-note); font-weight: 500; list-style: none; }
 .slider { position: relative; order: 1; height: clamp(280px, 62vw, 520px); overflow: hidden; background: var(--color-bg-green); }
 .slider > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1s; }
 .slider > img.is-current { opacity: 1; }
@@ -222,7 +220,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .service-card p:not(.eyebrow, .service-price) { color: var(--color-text-sub); }
 .service-price { margin-top: auto; padding-block: var(--space-2); font-weight: 500; }
 .service-card .button { width: 100%; }
-.service-card h3 ~ p + p { margin-top: var(--space-2); }
+.service-card .button + .button { margin-top: var(--space-1); }
+.service-card .eyebrow + .tag { color: var(--color-primary-dark); }
+.service-grid--first .service-price { font-size: var(--text-h3); }
+.service-card h3 ~ p + p:not(.service-price) { margin-top: var(--space-2); }
 
 /* ---- 流れ(番号つき) ---- */
 .flow { display: grid; padding: 0; border-block: 1px solid var(--color-border); list-style: none; counter-reset: flow; }
@@ -342,6 +343,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .photo-pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); }
 .photo-pair img { width: 100%; aspect-ratio: 1.3; object-fit: cover; }
 
+/* ---- 演奏などの動画(動画がないあいだは写真) ---- */
+.session-video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--color-bg-green); }
+
 /* ---- 横幅いっぱいの写真、補足の一覧、サービス一覧へのリンク ---- */
 .wide-photo { width: 100%; margin-bottom: var(--section-space); }
 .prose .plain-list { padding: 0; list-style: none; }
@@ -418,6 +422,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .hero-copy { order: 1; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: var(--space-6) var(--space-2) var(--space-6) max(var(--gutter), 5.5vw); text-align: left; }
   .hero-lead { margin-block: var(--space-3) var(--space-4); }
   .hero-actions { align-items: flex-start; }
+  .hero-facts { justify-content: flex-start; }
   .slider { order: 2; height: auto; }
   .slider-caption { left: var(--space-4); bottom: var(--space-3); font-size: 30px; }
   .slider-controls { right: var(--space-3); bottom: var(--space-3); }

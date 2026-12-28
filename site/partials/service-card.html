@@ -1,8 +1,11 @@
 <article class="service-card">
 {{img name="{{img}}" alt="{{alt}}" sizes="(min-width: 1024px) 360px, (min-width: 720px) 30vw, 100vw"}}
 <p class="eyebrow">{{en}}</p>
-<h3>{{name}}</h3>
+{{#if label}}<p class="tag">{{label}}</p>
+{{/if}}<h3>{{name}}</h3>
 <p>{{text}}</p>
 <p class="service-price">{{price}}</p>
-<a class="button button--outline" href="{{href}}" aria-label="{{name}}を詳しく見る">詳しく見る</a>
+<a class="button button--outline" href="{{href}}"{{#if moreLabel}}>{{moreLabel}}{{else}} aria-label="{{name}}を詳しく見る">詳しく見る{{/if}}</a>
+{{#if cardReserve}}<a class="button" href="{{cardReserve}}">{{cardReserveLabel}}</a>
+{{/if}}
 </article>

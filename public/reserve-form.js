@@ -15,9 +15,16 @@
     form.addEventListener('change', updateIntroducer);
     updateIntroducer();
 
+    // 各ページの予約ボタン(/reserve?menu=…)から来たときは、そのメニューを選んだ状態にする。知らない名前なら何もしない
+    var key = new URLSearchParams(location.search).get('menu');
+    Array.prototype.forEach.call(form.menu.options, function (option) {
+        if (key && option.dataset.menu === key) option.selected = true;
+    });
+
     function showError() {
         var body = ['お名前: ' + form.name.value, '性別: ' + form.gender.value];
         if (introducer.value) body.push('ご紹介者: ' + introducer.value);
+        if (form.menu.value) body.push('ご希望のメニュー: ' + form.menu.value);
         body.push('', 'ご希望の日時・伝えておきたいこと:', form.message.value);
         var link = document.createElement('a');
         link.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('予約の申し込み') + '&body=' + encodeURIComponent(body.join('\n'));
@@ -45,6 +52,8 @@
             var after = document.getElementById('after');
             after.hidden = false;
             form.reset();
+            // 計測用の合図。入力された内容は渡さない(js/analytics.js)
+            document.dispatchEvent(new Event('reserve:sent'));
             after.focus({ preventScroll: true });
             after.scrollIntoView();
         }).catch(showError).then(function () {
