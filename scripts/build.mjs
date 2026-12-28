@@ -130,11 +130,13 @@ for (const file of files) {
   }
   page.canonical = SITE + page.url;
   // menu: を書いたページからは、予約フォームでそのメニューが選ばれた状態にする(選択肢は partials/reserve-form.html の data-menu)
-  page.reserveUrl = page.url === "/" ? "#reservation" : `/reserve${page.menu ? `?menu=${page.menu}` : ""}`;
+  page.reserveUrl = page.url === "/" || page.lp ? "#reservation" : `/reserve${page.menu ? `?menu=${page.menu}` : ""}`;
   page.heroReserveLabel = page.reserveLabel || "予約・相談する";
   page.lineUrl = LINE_URL;
   // 個別に送る感想フォーム(noindex)では計測しない
   page.gaId = page.noindex ? "" : GA_ID;
+  // 広告用ページ(LP)は検索結果に出さないが、計測はする
+  page.robots = page.noindex || page.lp;
   // 共有されたときの画像。記事ごとに変えるときは、先頭の設定に ogImage: /img/… を書く
   page.ogImageUrl = SITE + (page.ogImage || "/img/ogp.jpg");
   page.jsonld = structuredData(page);

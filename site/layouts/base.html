@@ -7,7 +7,7 @@
 <title>{{title}}</title>
 <meta name="description" content="{{description}}">
 {{#if keywords}}<meta name="keywords" content="{{keywords}}">
-{{/if}}{{#if noindex}}<meta name="robots" content="noindex, nofollow">
+{{/if}}{{#if robots}}<meta name="robots" content="noindex, nofollow">
 {{/if}}<link rel="canonical" href="{{canonical}}">
 <meta property="og:type" content="{{ogType}}">
 <meta property="og:site_name" content="ヒーリングサロン imaここるーむ">
@@ -25,19 +25,20 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Noto+Sans+JP:wght@400;500&family=Noto+Serif+JP:wght@500&display=swap">
 <link rel="stylesheet" href="/css/tokens.css">
 <link rel="stylesheet" href="/css/site.css">
-<script type="application/ld+json">{{jsonld}}</script>
+{{#if lp}}<link rel="stylesheet" href="/css/lp.css">
+{{/if}}<script type="application/ld+json">{{jsonld}}</script>
 <script src="/js/site.js" defer></script>
 {{#if gaId}}<script src="/js/analytics.js" data-ga="{{gaId}}" defer></script>
 {{/if}}{{#if form}}<script src="/reserve-form.js" defer></script>
 {{/if}}{{#if voiceForm}}<script src="/voice-form.js" defer></script>
 {{/if}}</head>
-<body>
+<body{{#if lp}} class="lp"{{/if}}>
 <a class="skip-link" href="#main">本文へ進む</a>
-{{> header}}
+{{#if lp}}{{> lp-header}}{{else}}{{> header}}{{/if}}
 <main id="main">
 {{content}}
 </main>
-{{> footer}}
+{{#if lp}}{{> lp-footer}}{{else}}{{> footer}}{{/if}}
 {{#if noCta}}{{else}}{{> fixed-cta}}
 {{/if}}</body>
 </html>
