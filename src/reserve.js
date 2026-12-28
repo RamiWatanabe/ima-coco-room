@@ -8,6 +8,7 @@ const MAX_BYTES = 20000;
 const ADS = new Map([
   ["crystal", "クリスタルボウル音浴"],
   ["crystal-session", "クリスタルボウル＋個人セッション"],
+  ["self", "自己探求の個人セッション"],
   ["hakomi", "ハコミセラピー"],
   ["counseling", "心理カウンセリング"],
   ["hypno", "ヒプノセラピー"],
