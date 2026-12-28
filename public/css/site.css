@@ -222,6 +222,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .service-card p:not(.eyebrow, .service-price) { color: var(--color-text-sub); }
 .service-price { margin-top: auto; padding-block: var(--space-2); font-weight: 500; }
 .service-card .button { width: 100%; }
+.service-card h3 ~ p + p { margin-top: var(--space-2); }
 
 /* ---- 流れ(番号つき) ---- */
 .flow { display: grid; padding: 0; border-block: 1px solid var(--color-border); list-style: none; counter-reset: flow; }
@@ -385,6 +386,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 /* ---- タブレット(720px〜) ---- */
 @media (min-width: 720px) {
   .service-grid { grid-template-columns: repeat(3, 1fr); }
+  .service-grid--two { grid-template-columns: 1fr 1fr; }
   .flow { grid-template-columns: 1fr 1fr; }
   .flow > li { padding: var(--space-3); border-bottom: 0; }
   .flow > li:nth-child(-n+2) { border-bottom: 1px solid var(--color-border); }

@@ -91,7 +91,8 @@ python3 scripts/images.py    # public/img/ に写真を足したときだけ
 | 名前 | 用途 | 書き方 |
 |---|---|---|
 | `page-hero` | 下層ページの見出しとパンくずリスト | ページ先頭の設定から自動で作る。サービスページは `price`、`time`、`priceUrl`、`priceLabel` も書くと、料金、所要時間、場所、予約ボタンが出る。所要時間が未確認なら `time` を書かない |
-| `service-card` | サービス紹介カード | `{{> service-card name="" en="" img="" alt="" text="" price="" href=""}}` を `.service-grid` の中に |
+| `service-card` | サービス紹介カード | `{{> service-card name="" en="" img="" alt="" text="" price="" href=""}}` を `.service-grid` の中に。2つ並べるときは `.service-grid service-grid--two` |
+| `related-articles` | 記事やサービスページの末尾の「あわせて読みたい」 | 設定に `related: 記事名, 記事名`(2〜3本)を書き、`{{> related-articles}}`。前のセクションと背景が重なるときは `relatedTone: section--ivory` も書く |
 | `article-card` | 記事カード | `{{> article-card level="h2" href="" img="" alt="" tag="" heading="" text=""}}` を `.article-list` の中に |
 | `reserve-form` | 予約フォーム | 設定に `form: yes` を書き、`{{> reserve-form}}`。1ページに1つ |
 | `medical-notice` | 医療に関する注意事項 | `{{> medical-notice}}`。セッションを紹介するページには必ず入れる |
