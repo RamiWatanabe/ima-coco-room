@@ -15,6 +15,7 @@ export function buildVoice(data) {
       "ご感想:",
       review,
       "",
+      `性別: ${line(data.gender, 10) || "未回答"}`,
       `年代: ${line(data.age, 20) || "未回答"}`,
       `受けたメニュー: ${line(data.menu, 40) || "未回答"}`,
     ].join("\n"),
