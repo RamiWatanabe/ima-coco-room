@@ -8,7 +8,7 @@ const MAX_BYTES = 20000;
 const reply = (status) => Response.json({ ok: status === 200 }, { status });
 
 /** 1行の項目。改行などの制御文字は空白に変え、長すぎる分は切る。 */
-export const line = (value, max) =>
+const line = (value, max) =>
   typeof value === "string" ? value.replace(/\p{Cc}+/gu, " ").trim().slice(0, max) : "";
 
 /** Slackで特別な意味を持つ文字を、ただの文字にする。 */
