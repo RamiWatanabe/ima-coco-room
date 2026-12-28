@@ -8,8 +8,8 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://ima-coco-room.com";
 // 公式LINEの友だち追加URL。空にすると、LINEのボタンと案内はどのページにも出ない
 const LINE_URL = "https://lin.ee/7o1Uyik";
-// GA4の測定ID(G-…)。空のあいだは、計測のしくみ(js/analytics.js)をどのページにも入れない
-const GA_ID = process.env.GA_ID ?? "";
+// GA4の測定ID(プロパティ ima-coco-room.com)。空にすると、計測のしくみ(js/analytics.js)はどのページにも入らない
+const GA_ID = process.env.GA_ID ?? "G-M8PDH396LS";
 const read = (path) => readFileSync(join(root, path), "utf8");
 const images = JSON.parse(read("site/images.json"));
 
