@@ -10,6 +10,9 @@ const SITE = "https://ima-coco-room.com";
 const LINE_URL = "https://lin.ee/7o1Uyik";
 // GA4の測定ID(プロパティ ima-coco-room.com)。空にすると、計測のしくみ(js/analytics.js)はどのページにも入らない
 const GA_ID = process.env.GA_ID ?? "G-M8PDH396LS";
+// Google広告のタグと、「予約フォームの送信」を数えるコンバージョンの宛先。空にすると、広告の計測は入らない
+const ADS_ID = process.env.ADS_ID ?? "AW-18661477093";
+const ADS_CONVERSION = ADS_ID && `${ADS_ID}/1zifCO_GxtYdEOWVvsJF`;
 const read = (path) => readFileSync(join(root, path), "utf8");
 const images = JSON.parse(read("site/images.json"));
 
@@ -134,7 +137,10 @@ for (const file of files) {
   page.heroReserveLabel = page.reserveLabel || "予約・相談する";
   page.lineUrl = LINE_URL;
   // 個別に送る感想フォーム(noindex)では計測しない
+  page.measure = !page.noindex && Boolean(GA_ID || ADS_ID);
   page.gaId = page.noindex ? "" : GA_ID;
+  page.adsId = page.noindex ? "" : ADS_ID;
+  page.adsConversion = page.noindex ? "" : ADS_CONVERSION;
   // 広告用ページ(LP)は検索結果に出さないが、計測はする
   page.robots = page.noindex || page.lp;
   // 共有されたときの画像。記事ごとに変えるときは、先頭の設定に ogImage: /img/… を書く

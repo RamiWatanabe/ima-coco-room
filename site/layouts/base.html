@@ -28,7 +28,7 @@
 {{#if lp}}<link rel="stylesheet" href="/css/lp.css">
 {{/if}}<script type="application/ld+json">{{jsonld}}</script>
 <script src="/js/site.js" defer></script>
-{{#if gaId}}<script src="/js/analytics.js" data-ga="{{gaId}}" defer></script>
+{{#if measure}}<script src="/js/analytics.js" data-ga="{{gaId}}" data-ads="{{adsId}}" data-ads-conversion="{{adsConversion}}" defer></script>
 {{/if}}{{#if form}}<script src="/reserve-form.js" defer></script>
 {{/if}}{{#if voiceForm}}<script src="/voice-form.js" defer></script>
 {{/if}}</head>
