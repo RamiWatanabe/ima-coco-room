@@ -90,7 +90,7 @@ python3 scripts/images.py    # public/img/ に写真を足したときだけ
 
 | 名前 | 用途 | 書き方 |
 |---|---|---|
-| `page-hero` | 下層ページの見出しとパンくずリスト | ページ先頭の設定から自動で作る |
+| `page-hero` | 下層ページの見出しとパンくずリスト | ページ先頭の設定から自動で作る。サービスページは `price`、`time`、`priceUrl`、`priceLabel` も書くと、料金、所要時間、場所、予約ボタンが出る。所要時間が未確認なら `time` を書かない |
 | `service-card` | サービス紹介カード | `{{> service-card name="" en="" img="" alt="" text="" price="" href=""}}` を `.service-grid` の中に |
 | `article-card` | 記事カード | `{{> article-card level="h2" href="" img="" alt="" tag="" heading="" text=""}}` を `.article-list` の中に |
 | `reserve-form` | 予約フォーム | 設定に `form: yes` を書き、`{{> reserve-form}}`。1ページに1つ |

@@ -9,6 +9,9 @@ eyebrow: Hypnotherapy
 heading: ヒプノセラピー
 photo: main6
 photoAlt: 朝日の海辺
+price: 10,000円
+priceUrl: #caution
+priceLabel: お受けいただけない場合を見る
 ctaUrl: /menu
 ctaLabel: ほかのメニューを見る
 ---
@@ -17,12 +20,9 @@ ctaLabel: ほかのメニューを見る
 <div class="narrow prose">
 <h2><span class="phrase">表参道で受ける</span><span class="phrase">ヒプノセラピー</span></h2>
 <p>imaここるーむは、表参道駅A4出口から徒歩6分のプライベートサロンです。女性セラピストが、お一人ずつお迎えしています。</p>
-<dl class="price-list">
-<div class="price-row"><dt>誘導催眠ヒプノセラピー</dt><dd>¥10,000</dd></div>
-</dl>
 <p>お受けいただけない場合があります。お申し込みの前に、<a href="#caution">こちら</a>をご確認ください。</p>
-<div class="button-row"><a class="button" href="/reserve">予約・相談する</a>{{#if lineUrl}}{{> line-button}}{{/if}}</div>
-</div>
+{{#if lineUrl}}<div class="button-row">{{> line-button}}</div>
+{{/if}}</div>
 </section>
 <section class="section section--ivory">
 <div class="narrow prose">
