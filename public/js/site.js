@@ -7,18 +7,21 @@
     toggle.querySelector(".nav-toggle-label").textContent = open ? "閉じる" : "メニュー";
     nav.classList.toggle("is-open", open);
   }
-  toggle.addEventListener("click", function () {
-    setMenu(toggle.getAttribute("aria-expanded") !== "true");
-  });
-  nav.addEventListener("click", function (event) {
-    if (event.target.closest("a")) setMenu(false);
-  });
-  document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape" && nav.classList.contains("is-open")) {
-      setMenu(false);
-      toggle.focus();
-    }
-  });
+  // 広告用ページ(LP)にはメニューがない
+  if (toggle) {
+    toggle.addEventListener("click", function () {
+      setMenu(toggle.getAttribute("aria-expanded") !== "true");
+    });
+    nav.addEventListener("click", function (event) {
+      if (event.target.closest("a")) setMenu(false);
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && nav.classList.contains("is-open")) {
+        setMenu(false);
+        toggle.focus();
+      }
+    });
+  }
 
   // 予約フォームが見えている間は、送信ボタンに重ならないように固定ボタンを隠す
   var cta = document.querySelector(".fixed-cta");

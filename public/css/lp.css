@@ -1,0 +1,31 @@
+/* 広告用ページ(LP)だけの見た目。色・文字・余白は tokens.css の変数を使う */
+.lp-header { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); max-width: calc(var(--content-max) + var(--gutter) * 2); margin-inline: auto; padding: var(--space-1) var(--gutter); }
+.lp-center { padding: var(--space-6) var(--gutter); text-align: center; }
+.lp-center h1 { margin-block: var(--space-2) var(--space-3); }
+.lp-center .button-row { justify-content: center; }
+.lp-hero { border-block: 1px solid var(--color-border); background: var(--color-bg-ivory); }
+.lp-hero > img { width: 100%; height: clamp(220px, 45vw, 480px); object-fit: cover; }
+.lp-band > img { width: 100%; height: clamp(220px, 45vw, 440px); object-fit: cover; }
+.lp-band--low > img { object-position: center 75%; }
+.lp-menu { display: grid; gap: var(--space-5) var(--space-3); margin-top: var(--space-5); }
+.lp-menu img { width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; }
+.lp-menu h3 { margin-block: var(--space-2) var(--space-1); }
+.lp-letter { font-family: var(--font-heading); font-size: var(--text-h3); line-height: 2.2; text-align: center; }
+.lp-letter > * + p { margin-top: var(--space-4); }
+.lp-letter h2 { margin-bottom: var(--space-5); }
+.lp-dark { background: var(--color-primary-dark); color: var(--color-white); }
+.lp-dark h2 { color: var(--color-white); }
+.lp-footer { padding-bottom: calc(var(--tap-min) + var(--space-5)); text-align: center; }
+.lp-footer h2 ~ h2, .lp-footer .footer-policy { margin-top: var(--space-3); }
+@media (min-width: 720px) {
+  .lp-menu { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 719px) {
+  .lp-letter { font-size: var(--text-body); }
+  .lp-letter h2 { font-size: var(--text-h3); }
+}
+@media (min-width: 1024px) {
+  /* PCでは固定ボタンを出さないので、上の予約ボタンを画面に残す */
+  .lp-header { position: sticky; top: 0; z-index: 10; max-width: none; background: var(--color-bg); border-bottom: 1px solid var(--color-border); }
+  .lp-footer { padding-bottom: var(--space-5); }
+}
