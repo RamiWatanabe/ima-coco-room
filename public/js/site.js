@@ -45,6 +45,18 @@
     });
   }
 
+  // Google広告から来た方のしるしを、この端末に30日だけ残す。予約フォームを送るときに、一緒に届ける(reserve-form.js)
+  // 広告のリンクには ?ad=hypno のように付ける。使える名前は src/reserve.js の ADS。個人が分かる番号は残さない
+  var query = new URLSearchParams(location.search);
+  if (query.has("ad") || query.has("gclid")) {
+    try {
+      localStorage.setItem("ad", JSON.stringify({
+        name: (query.get("ad") || "other").slice(0, 30),
+        until: Date.now() + 30 * 24 * 60 * 60 * 1000
+      }));
+    } catch (e) { /* 保存できない設定のブラウザーでは、しるしを残さない */ }
+  }
+
   var slider = document.querySelector("[data-slider]");
   if (!slider) return;
   var slides = Array.prototype.slice.call(slider.querySelectorAll("img"));

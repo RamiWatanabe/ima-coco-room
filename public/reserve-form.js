@@ -15,6 +15,16 @@
     form.addEventListener('change', updateIntroducer);
     updateIntroducer();
 
+    // Google広告から来た方のしるし(js/site.js が残したもの)。なければ空
+    function readAd() {
+        try {
+            var saved = JSON.parse(localStorage.getItem('ad'));
+            if (saved && saved.until > Date.now()) return saved.name;
+            localStorage.removeItem('ad');
+        } catch (e) { /* 読めないときは、しるしなしで送る */ }
+        return '';
+    }
+
     function showError() {
         var body = ['お名前: ' + form.name.value, '性別: ' + form.gender.value];
         if (introducer.value) body.push('ご紹介者: ' + introducer.value);
@@ -34,6 +44,8 @@
         send.textContent = '送っています…';
         var data = {};
         new FormData(form).forEach(function (value, key) { data[key] = value; });
+        var ad = readAd();
+        if (ad) data.ad = ad;
         fetch('/api/reserve', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
