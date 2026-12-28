@@ -83,6 +83,7 @@ function structuredData(page) {
       image: page.ogImageUrl,
       mainEntityOfPage: SITE + page.url,
       author: { "@type": "Organization", name: "imaここるーむ", url: `${SITE}/` },
+      ...(page.published && { datePublished: page.published, dateModified: page.updated || page.published }),
     });
   }
   return JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");
@@ -91,13 +92,37 @@ function structuredData(page) {
 const files = readdirSync(join(root, "site/pages"), { recursive: true })
   .filter((file) => file.endsWith(".html"));
 
-for (const file of files) {
+function parse(file) {
   const [, head, body] = read(join("site/pages", file)).match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
   const page = { layout: "page", ogType: "website" };
   for (const line of head.split("\n")) {
     const at = line.indexOf(":");
     if (at > 0) page[line.slice(0, at).trim()] = line.slice(at + 1).trim();
   }
+  return { page, body };
+}
+
+// 読みものの記事。site/articles.json の並び順で一覧に出し、tag をカテゴリとして使う
+const { categories, articles: slugs } = JSON.parse(read("site/articles.json"));
+const articles = new Map(slugs.map((slug) => [slug, parse(`column/${slug}.html`).page]));
+for (const file of files) {
+  const slug = file.match(/^column[\\/](.+)\.html$/)?.[1];
+  if (slug && slug !== "index" && !articles.has(slug)) throw new Error(`site/articles.json にない記事です: ${slug}`);
+}
+
+function articleCard(slug, level, vars = {}) {
+  const article = articles.get(slug);
+  if (!article) throw new Error(`site/articles.json にない記事です: ${slug}`);
+  if (!categories.includes(article.tag)) throw new Error(`site/articles.json にないカテゴリです: ${article.tag}`);
+  return render(read("site/partials/article-card.html").trimEnd(), {
+    level, href: article.url, img: article.photo, alt: article.photoAlt, tag: article.tag, heading: article.heading, ...vars,
+  });
+}
+
+const dateLabel = (date) => date.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1年$2月$3日");
+
+for (const file of files) {
+  const { page, body } = parse(file);
   for (const key of ["url", "title", "description"]) {
     if (!page[key]) throw new Error(`${file} に ${key} がありません`);
   }
@@ -108,6 +133,20 @@ for (const file of files) {
   page.ogImageUrl = SITE + (page.ogImage || "/img/ogp.jpg");
   page.jsonld = structuredData(page);
   if (page.layout === "article") page.ogType = "article";
+  if (page.published) {
+    page.updated ||= page.published;
+    page.dateText = `公開日 ${dateLabel(page.published)}` + (page.updated === page.published ? "" : `　更新日 ${dateLabel(page.updated)}`);
+  }
+  if (page.related) page.relatedCards = page.related.split(/,\s*/).map((slug) => articleCard(slug, "h3")).join("\n");
+  if (page.url === "/column/") {
+    page.articleCards = slugs.map((slug) => {
+      const { tag, cardText } = articles.get(slug);
+      return articleCard(slug, "h2", { text: cardText, category: tag });
+    }).join("\n");
+    page.articleFilter = render(read("site/partials/category-filter.html").trimEnd(), {
+      buttons: categories.map((name) => `<button class="button button--outline" type="button" data-filter="${name}" aria-pressed="false">${name}</button>`).join("\n"),
+    });
+  }
 
   let content = render(body, page).trim();
   if (page.layout !== "page") {

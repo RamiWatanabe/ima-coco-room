@@ -16,7 +16,9 @@
 <meta property="og:description" content="{{description}}">
 <meta property="og:url" content="{{canonical}}">
 <meta property="og:image" content="{{ogImageUrl}}">
-<meta name="twitter:card" content="summary_large_image">
+{{#if published}}<meta property="article:published_time" content="{{published}}">
+<meta property="article:modified_time" content="{{updated}}">
+{{/if}}<meta name="twitter:card" content="summary_large_image">
 <link rel="shortcut icon" href="/img/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

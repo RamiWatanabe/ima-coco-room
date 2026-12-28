@@ -254,6 +254,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .article-card .more { color: var(--color-primary-dark); font-size: var(--text-button); text-decoration: underline; text-decoration-color: var(--color-primary); text-underline-offset: 6px; }
 .article-card:hover h2, .article-card:hover h3 { color: var(--color-primary); }
 .article h1, .article-card h2, .article-card h3 { word-break: keep-all; } /* 改行してよい所に <wbr> を入れる */
+.article-card[hidden], .category-filter[hidden] { display: none; }
+.category-filter { display: flex; flex-wrap: wrap; gap: var(--space-1); margin-bottom: var(--space-4); }
+.category-filter .button { padding-inline: var(--space-2); font-size: var(--text-note); letter-spacing: 0.02em; }
+.category-filter [aria-pressed="true"] { background: var(--color-primary); color: var(--color-white); }
 .tag { color: var(--color-primary-dark); font-size: var(--text-note); font-weight: 500; line-height: 1.6; }
 
 /* ---- 予約フォーム ---- */

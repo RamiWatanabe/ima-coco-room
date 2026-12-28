@@ -51,8 +51,16 @@
 </header>
 <section class="section">
 <div class="container">
-<div class="article-list">
-<a class="article-card" href="/column/self-exploration">
+<div class="category-filter" role="group" aria-label="カテゴリで絞り込む" hidden>
+<button class="button button--outline" type="button" data-filter="" aria-pressed="true">すべて</button>
+<button class="button button--outline" type="button" data-filter="自己探求・心の学び" aria-pressed="false">自己探求・心の学び</button>
+<button class="button button--outline" type="button" data-filter="セラピーの選び方" aria-pressed="false">セラピーの選び方</button>
+<button class="button button--outline" type="button" data-filter="ヒーリング・セラピー" aria-pressed="false">ヒーリング・セラピー</button>
+<button class="button button--outline" type="button" data-filter="BWS（旧NES）" aria-pressed="false">BWS（旧NES）</button>
+<button class="button button--outline" type="button" data-filter="初めての方へ" aria-pressed="false">初めての方へ</button>
+</div>
+<div class="article-list" id="articles">
+<a class="article-card" href="/column/self-exploration" data-category="自己探求・心の学び">
 <img src="/img/r/main3-1600.webp" srcset="/img/r/main3-640.webp 640w, /img/r/main3-1000.webp 1000w, /img/r/main3-1600.webp 1600w" sizes="(min-width: 720px) 240px, 200px" width="1600" height="1408" alt="窓辺に光が差し込むクリスタル" loading="lazy" decoding="async">
 <div>
 <p class="tag">自己探求・心の学び</p>
@@ -61,7 +69,7 @@
 <span class="more">続きを読む</span>
 </div>
 </a>
-<a class="article-card" href="/column/spiritual-and-psychotherapy">
+<a class="article-card" href="/column/spiritual-and-psychotherapy" data-category="自己探求・心の学び">
 <img src="/img/r/service-psychotherapy-1600.webp" srcset="/img/r/service-psychotherapy-640.webp 640w, /img/r/service-psychotherapy-1000.webp 1000w, /img/r/service-psychotherapy-1600.webp 1600w" sizes="(min-width: 720px) 240px, 200px" width="1600" height="1200" alt="青いモザイクの上に置かれたクリスタルの花" loading="lazy" decoding="async">
 <div>
 <p class="tag">自己探求・心の学び</p>
@@ -70,7 +78,7 @@
 <span class="more">続きを読む</span>
 </div>
 </a>
-<a class="article-card" href="/column/group-and-private-session">
+<a class="article-card" href="/column/group-and-private-session" data-category="セラピーの選び方">
 <img src="/img/r/main2-1600.webp" srcset="/img/r/main2-640.webp 640w, /img/r/main2-1000.webp 1000w, /img/r/main2-1600.webp 1600w" sizes="(min-width: 720px) 240px, 200px" width="1600" height="1200" alt="蓮の花を描いたアート" loading="lazy" decoding="async">
 <div>
 <p class="tag">セラピーの選び方</p>
@@ -79,7 +87,7 @@
 <span class="more">続きを読む</span>
 </div>
 </a>
-<a class="article-card" href="/column/subconscious-mind">
+<a class="article-card" href="/column/subconscious-mind" data-category="自己探求・心の学び">
 <img src="/img/r/main7-1600.webp" srcset="/img/r/main7-640.webp 640w, /img/r/main7-1000.webp 1000w, /img/r/main7-1600.webp 1600w" sizes="(min-width: 720px) 240px, 200px" width="1600" height="1066" alt="夕暮れの海" loading="lazy" decoding="async">
 <div>
 <p class="tag">自己探求・心の学び</p>
@@ -88,7 +96,7 @@
 <span class="more">続きを読む</span>
 </div>
 </a>
-<a class="article-card" href="/column/how-to-choose-therapist">
+<a class="article-card" href="/column/how-to-choose-therapist" data-category="セラピーの選び方">
 <img src="/img/r/concept-1600.webp" srcset="/img/r/concept-640.webp 640w, /img/r/concept-1000.webp 1000w, /img/r/concept-1600.webp 1600w" sizes="(min-width: 720px) 240px, 200px" width="1600" height="1200" alt="ベッドと植物のあるサロンの部屋" loading="lazy" decoding="async">
 <div>
 <p class="tag">セラピーの選び方</p>
@@ -97,7 +105,16 @@
 <span class="more">続きを読む</span>
 </div>
 </a>
-<a class="article-card" href="/column/how-to-choose-salon">
+<a class="article-card" href="/column/types-of-energy-healing" data-category="ヒーリング・セラピー">
+<img src="/img/r/main-1600.webp" srcset="/img/r/main-640.webp 640w, /img/r/main-1000.webp 1000w, /img/r/main-1600.webp 1600w" sizes="(min-width: 720px) 240px, 200px" width="1600" height="1066" alt="クリスタルボウルと楽器" loading="lazy" decoding="async">
+<div>
+<p class="tag">ヒーリング・セラピー</p>
+<h2>エネルギー<wbr>ヒーリングには<wbr>どのような種類がある？</h2>
+<p>BWS、音、光など6つのアプローチの特徴を表で比べ、選び方をご紹介します。</p>
+<span class="more">続きを読む</span>
+</div>
+</a>
+<a class="article-card" href="/column/how-to-choose-salon" data-category="初めての方へ">
 <img src="/img/r/about-main-1600.webp" srcset="/img/r/about-main-640.webp 640w, /img/r/about-main-1000.webp 1000w, /img/r/about-main-1600.webp 1600w" sizes="(min-width: 720px) 240px, 200px" width="1600" height="874" alt="木の器に入った水晶と植物" loading="lazy" decoding="async">
 <div>
 <p class="tag">初めての方へ</p>
@@ -106,7 +123,7 @@
 <span class="more">続きを読む</span>
 </div>
 </a>
-<a class="article-card" href="/column/nes-energy4life-bws">
+<a class="article-card" href="/column/nes-energy4life-bws" data-category="BWS（旧NES）">
 <img src="/img/r/nes-therapy-step1-1600.webp" srcset="/img/r/nes-therapy-step1-640.webp 640w, /img/r/nes-therapy-step1-1000.webp 1000w, /img/r/nes-therapy-step1-1600.webp 1600w" sizes="(min-width: 720px) 240px, 200px" width="1600" height="1718" alt="スキャンの機器に手を置いた様子" loading="lazy" decoding="async">
 <div>
 <p class="tag">BWS（旧NES）</p>
@@ -115,7 +132,7 @@
 <span class="more">続きを読む</span>
 </div>
 </a>
-<a class="article-card" href="/column/hado-sokutei">
+<a class="article-card" href="/column/hado-sokutei" data-category="初めての方へ">
 <img src="/img/r/main4-1600.webp" srcset="/img/r/main4-640.webp 640w, /img/r/main4-1000.webp 1000w, /img/r/main4-1600.webp 1600w" sizes="(min-width: 720px) 240px, 200px" width="1600" height="1068" alt="木々を見上げた景色" loading="lazy" decoding="async">
 <div>
 <p class="tag">初めての方へ</p>
@@ -124,7 +141,7 @@
 <span class="more">続きを読む</span>
 </div>
 </a>
-<a class="article-card" href="/column/timewaver-nes">
+<a class="article-card" href="/column/timewaver-nes" data-category="BWS（旧NES）">
 <img src="/img/r/service-nes-700.webp" srcset="/img/r/service-nes-640.webp 640w, /img/r/service-nes-700.webp 700w" sizes="(min-width: 720px) 240px, 200px" width="700" height="525" alt="BWSセラピーで使うレメディ" loading="lazy" decoding="async">
 <div>
 <p class="tag">BWS（旧NES）</p>
