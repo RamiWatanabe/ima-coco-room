@@ -16,7 +16,8 @@
     updateIntroducer();
 
     // 各ページの予約ボタン(/reserve?menu=…)から来たときは、そのメニューを選んだ状態にする。知らない名前なら何もしない
-    var key = new URLSearchParams(location.search).get('menu');
+    // 広告用ページは、設定の menuDefault のメニューを最初に選んでおく
+    var key = new URLSearchParams(location.search).get('menu') || form.dataset.default;
     Array.prototype.forEach.call(form.menu.options, function (option) {
         if (key && option.dataset.menu === key) option.selected = true;
     });
