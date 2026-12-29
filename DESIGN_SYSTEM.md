@@ -18,7 +18,7 @@ HPのすべてのページは、このルールと共通コンポーネントで
 |---|---|
 | `public/css/tokens.css` | デザイントークン(色、文字、余白)。値はここだけで決める |
 | `public/css/site.css` | 共通コンポーネントの見た目 |
-| `public/js/site.js` | メニュー、写真スライダー、固定予約ボタンの動き |
+| `public/js/site.js` | メニュー、写真スライダー、固定予約ボタンの動き。`?count=off` を付けて開いた端末を、アクセスの数に入れないしくみ |
 | `public/reserve-form.js`、`src/reserve.js` | 予約フォームの動きとSlackへの送信 |
 | `public/js/analytics.js` | GA4とGoogle広告の計測。`scripts/build.mjs` の `GA_ID` と `ADS_ID` が両方空のあいだは読み込まれない。氏名、メールアドレス、相談内容は送らない |
 | `public/voice-form.js`、`src/voice.js` | 感想フォーム(`/voice`)の動きとSlackへの送信。URLを個別に送るページなので、HPからリンクせず、`noindex: yes` を外さず、サイトマップにも載せない |
