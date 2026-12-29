@@ -1,3 +1,49 @@
+// 運営側の端末を、アクセスの数に入れない。どのページでも ?count=off を付けて1回開くと、このブラウザーに覚えさせる(?count=on で戻る)
+// analytics.js(GA4とGoogle広告)は window.imacocoNoCount を見て止まる。Cloudflareの計測は自動で入るので、送信だけを止める
+// このファイルは計測のタグより先に動く必要がある
+(function () {
+  var choice = new URLSearchParams(location.search).get("count");
+  var off = false;
+  try {
+    if (choice === "off") localStorage.setItem("nocount", "1");
+    if (choice === "on") localStorage.removeItem("nocount");
+    off = localStorage.getItem("nocount") === "1";
+  } catch (e) { /* 保存できない設定のブラウザーでは、いつもどおり数える */ }
+  if (choice === "off" || choice === "on") {
+    // 画面が出てから知らせる
+    window.addEventListener("load", function () {
+      alert(off ? "このブラウザーからのアクセスは、数えない設定になりました。"
+        : choice === "on" ? "このブラウザーからのアクセスを、数える設定に戻しました。"
+        : "設定を保存できませんでした。プライベートブラウズを解除して、もう一度開いてください。");
+    });
+  }
+  if (!off) return;
+  window.imacocoNoCount = true;
+
+  function isCount(url) { return String(url && url.url || url).indexOf("/cdn-cgi/rum") !== -1; }
+  var beacon = navigator.sendBeacon;
+  if (beacon) {
+    navigator.sendBeacon = function (url) {
+      return isCount(url) ? true : beacon.apply(navigator, arguments);
+    };
+  }
+  var originalFetch = window.fetch;
+  if (originalFetch) {
+    window.fetch = function (url) {
+      return isCount(url) ? Promise.resolve(new Response(null, { status: 204 })) : originalFetch.apply(window, arguments);
+    };
+  }
+  var open = XMLHttpRequest.prototype.open;
+  var send = XMLHttpRequest.prototype.send;
+  XMLHttpRequest.prototype.open = function (method, url) {
+    this.imacocoSkip = isCount(url);
+    return open.apply(this, arguments);
+  };
+  XMLHttpRequest.prototype.send = function () {
+    if (!this.imacocoSkip) return send.apply(this, arguments);
+  };
+})();
+
 // 全ページ共通の動き: スマートフォンのメニュー、写真スライダー、固定予約ボタン
 (function () {
   var toggle = document.querySelector(".nav-toggle");

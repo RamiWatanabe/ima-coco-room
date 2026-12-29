@@ -6,6 +6,8 @@
   var ads = data.ads;
   // 確認用のURLや手元での操作は数えない
   if (!(ga || ads) || !/^(www\.)?ima-coco-room\.com$/.test(location.hostname)) return;
+  // 運営側の端末は数えない(site.js の ?count=off)
+  if (window.imacocoNoCount) return;
 
   var tag = document.createElement("script");
   tag.async = true;
