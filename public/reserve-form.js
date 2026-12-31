@@ -67,7 +67,7 @@
 
     function showError() {
         var text = document.createElement('p');
-        text.textContent = '送れませんでした。お手数ですが、メールでお送りください。「メールを書く」を押すと、ここに書いた内容が本文に入ります。';
+        text.textContent = '送れませんでした。お手数ですが、メールでお送りください。下のアドレスを押すと、ここに書いた内容が入ったメールが開きます。';
         var box = document.querySelector('#after .mail-contact').cloneNode(true);
         box.querySelector('[data-mail-status]').textContent = '';
         error.replaceChildren(text, box);
