@@ -392,7 +392,7 @@
 
 <p class="notice">当サロンのセッションは、病気の診断や治療ではありません。通院中の方やお薬を飲んでいる方は、治療を続けたまま、先に主治医にご相談ください。</p>
 <p class="notice">いただいた情報は、ご予約のご連絡とセッションのためだけに使います。</p>
-<p id="error" class="error" role="alert" hidden></p>
+<div id="error" class="error" role="alert" hidden></div>
 <button id="send" class="button" type="submit">この内容で送る</button>
 </form>
 </div>
@@ -400,7 +400,15 @@
 <div id="after" tabindex="-1" hidden>
 <h3>送りました。ありがとうございます。</h3>
 <p class="reserve-status"><strong>まだ予約は決まっていません。</strong>内容を確認のうえ、<span id="sent-to"></span> にメールでお返事いたします。そのメールで予約が決まります。</p>
-<p>お返事が届かないときは、迷惑メールの中もご覧ください。見つからなければ、imacoco.lovingpresence@gmail.com までご連絡ください。</p>
+<p>お返事が届かないときは、迷惑メールの中もご覧ください。見つからなければ、メールでご連絡ください。</p>
+<div class="mail-contact">
+<a class="mail-address" href="mailto:imacoco.lovingpresence@gmail.com">imacoco.lovingpresence@gmail.com</a>
+<div class="button-row">
+<a class="button button--outline" href="mailto:imacoco.lovingpresence@gmail.com" data-mail-write>メールを書く</a>
+<button class="button button--outline" type="button" data-mail-copy>アドレスをコピー</button>
+</div>
+<p class="help" role="status" data-mail-status></p>
+</div>
 </div>
 </div>
 </div>

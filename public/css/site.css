@@ -282,6 +282,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .reserve .website { position: absolute; left: -9999px; }
 .reserve .error { padding: var(--space-2); border: 1px solid var(--color-alert); background: var(--color-white); color: var(--color-alert); }
 .reserve .button { width: 100%; min-height: 56px; }
+.mail-address { display: inline-flex; align-items: center; max-width: 100%; min-height: var(--tap-min); color: var(--color-primary-dark); overflow-wrap: anywhere; }
+.mail-contact .button-row { margin-top: 0; gap: var(--space-1); }
+.mail-contact .help { margin: var(--space-1) 0 0; }
+.mail-contact .help:empty { margin: 0; }
 #after { scroll-margin-top: calc(var(--header-height) + var(--space-3)); }
 #after:focus { outline: none; }
 #after > * + * { margin-top: var(--space-2); }
@@ -404,6 +408,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .menu-photo img { aspect-ratio: 1.5; }
   .menu-copy { padding: 0; }
   .reserve { padding: var(--space-4); }
+  .mail-contact .button { flex: 1; width: auto; }
   .steps > li { position: relative; padding-left: 88px; }
   .steps > li::before { position: absolute; left: 0; top: var(--space-4); }
   .footer-info { grid-template-columns: 120px 1.5fr 1fr; gap: var(--space-4); }
