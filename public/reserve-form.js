@@ -31,17 +31,50 @@
         return '';
     }
 
-    function showError() {
+    // メールの宛先、件名、本文。送信前は、フォームに書いた内容を本文に入れる
+    function mailLink() {
+        if (document.getElementById('before').hidden) {
+            return 'mailto:' + MAIL + '?subject=' + encodeURIComponent('予約の申し込みについて');
+        }
         var body = ['お名前: ' + form.name.value, '性別: ' + form.gender.value];
         if (introducer.value) body.push('ご紹介者: ' + introducer.value);
         if (form.menu.value) body.push('ご希望のメニュー: ' + form.menu.value);
         body.push('', 'ご希望の日時・伝えておきたいこと:', form.message.value);
-        var link = document.createElement('a');
-        link.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('予約の申し込み') + '&body=' + encodeURIComponent(body.join('\n'));
-        link.textContent = MAIL;
-        error.textContent = '送れませんでした。お手数ですが、こちらにメールでお送りください。 ';
-        error.appendChild(link);
+        return 'mailto:' + MAIL + '?subject=' + encodeURIComponent('予約の申し込み') + '&body=' + encodeURIComponent(body.join('\r\n'));
+    }
+
+    // コピーできないブラウザーでは、アドレスを選んだ状態にして、手でコピーしてもらう
+    function copyMail(box) {
+        var status = box.querySelector('[data-mail-status]');
+        function done() { status.textContent = 'アドレスをコピーしました。'; }
+        function select() {
+            getSelection().selectAllChildren(box.querySelector('.mail-address'));
+            status.textContent = 'コピーできませんでした。上のアドレスを長押しするか、選んでコピーしてください。';
+        }
+        status.textContent = '';
+        if (navigator.clipboard) navigator.clipboard.writeText(MAIL).then(done, select);
+        else select();
+    }
+
+    // メールの案内(site/partials/mail-contact.html)。送れなかったときの案内も、同じ部品を使う
+    document.querySelector('.reserve').addEventListener('click', function (event) {
+        var box = event.target.closest('.mail-contact');
+        if (!box) return;
+        var link = event.target.closest('a');
+        if (link) link.href = mailLink();
+        if (event.target.closest('[data-mail-copy]')) copyMail(box);
+    });
+
+    function showError() {
+        var text = document.createElement('p');
+        text.textContent = '送れませんでした。お手数ですが、メールでお送りください。下のアドレスを押すと、ここに書いた内容が入ったメールが開きます。';
+        var box = document.querySelector('#after .mail-contact').cloneNode(true);
+        box.querySelector('[data-mail-status]').textContent = '';
+        error.replaceChildren(text, box);
         error.hidden = false;
+        // 同じ案内が2つ並ばないようにする
+        var help = document.getElementById('mail-help');
+        if (help) help.hidden = true;
     }
 
     form.addEventListener('submit', function (event) {

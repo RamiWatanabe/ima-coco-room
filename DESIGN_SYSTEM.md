@@ -97,6 +97,7 @@ python3 scripts/images.py    # public/img/ に写真を足したときだけ
 | `related-articles` | 記事やサービスページの末尾の「あわせて読みたい」 | 設定に `related: 記事名, 記事名`(2〜3本)を書き、`{{> related-articles}}`。前のセクションと背景が重なるときは `relatedTone: section--ivory` も書く |
 | `article-card` | 記事カード | `{{> article-card level="h2" href="" img="" alt="" tag="" heading="" text=""}}` を `.article-list` の中に |
 | `reserve-form` | 予約フォーム | 設定に `form: yes` を書き、`{{> reserve-form}}`。1ページに1つ |
+| `mail-contact` | 予約フォームの中のメールの案内。押すとメールが開くアドレスと、「アドレスをコピー」のボタン。動きは `public/reserve-form.js` | `{{> mail-contact}}` |
 | `medical-notice` | 医療に関する注意事項 | `{{> medical-notice}}`。セッションを紹介するページには必ず入れる |
 | `page-cta` | ページ末尾の予約の案内 | `{{> page-cta}}` |
 | `line-button` | 公式LINEへのボタン。リンク先は `scripts/build.mjs` の `LINE_URL` だけで決める | `{{#if lineUrl}}{{> line-button}}{{/if}}` |
