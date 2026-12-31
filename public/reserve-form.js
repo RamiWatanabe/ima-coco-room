@@ -43,10 +43,21 @@
         return 'mailto:' + MAIL + '?subject=' + encodeURIComponent('予約の申し込み') + '&body=' + encodeURIComponent(body.join('\r\n'));
     }
 
+    // コピーできたら、押したボタンの色と文字を4秒間だけ変えて知らせる
     // コピーできないブラウザーでは、アドレスを選んだ状態にして、手でコピーしてもらう
     function copyMail(box) {
         var status = box.querySelector('[data-mail-status]');
-        function done() { status.textContent = 'アドレスをコピーしました。'; }
+        var button = box.querySelector('[data-mail-copy]');
+        function show(copied) {
+            button.textContent = copied ? '✓ コピーしました' : 'アドレスをコピー';
+            button.classList.toggle('button--outline', !copied);
+        }
+        function done() {
+            show(true);
+            status.textContent = 'アドレスをコピーしました。メールの宛先に貼り付けてください。';
+            clearTimeout(button.copyTimer);
+            button.copyTimer = setTimeout(show, 4000, false);
+        }
         function select() {
             getSelection().selectAllChildren(box.querySelector('.mail-address'));
             status.textContent = 'コピーできませんでした。上のアドレスを長押しするか、選んでコピーしてください。';
